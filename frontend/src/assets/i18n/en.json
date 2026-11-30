@@ -1,22 +1,22 @@
 {
   "************************PARTES COMUNES Y REUTILIZABLES*****************************": "",
-  "SELECTOR_GENERO": {
+"SELECTOR_GENERO": {
     "LABEL": "Your gender",
     "INFO": "It is a person's internal and individual experience, expressed through identity, clothing, or behavior. It is not related to the sex assigned at birth and is not limited only to man or woman.",
     "SELECCIONA": "Select your gender",
     "AYUDA": "Options to choose your gender are shown",
     "H_CIS": "Cis man",
     "M_CIS": "Cis woman",
-    "TRANS": "Transgender",
+    "TRANS": "Transsexual",
     "NO_BINARIO": "Non-binary",
     "INTER": "Intergender",
-    "NO_FLUIDO": "Genderfluid",
+    "NO_FLUIDO": "Non-fluid",
     "OTRO": "Other",
-    "NO_RESPONDE": "Prefer not to answer"
+    "NO_RESPONDE": "Prefer not to say"
   },
   "SELECTOR_ORIENTACION": {
     "LABEL": "Sexual orientation?",
-    "INFO": "It is the emotional, romantic and/or sexual attraction felt toward other people.",
+    "INFO": "It is the emotional, romantic, and/or sexual attraction felt toward other people.",
     "AYUDA": "Options to choose your orientation are shown",
     "SELECCIONA": "Select your orientation",
     "GAY": "Gay",
@@ -28,7 +28,7 @@
     "QUEER": "Queer",
     "HETEROSEXUAL": "Heterosexual",
     "OTRO": "Other",
-    "NO_RESPONDE": "Prefer not to answer"
+    "NO_RESPONDE": "Prefer not to say"
   },
   "SELECTOR_COLOR": {
     "BLANCO": "White",
@@ -44,51 +44,66 @@
     "PERLA": "Pearl",
     "OTRO": "Other"
   },
+  "PLACEHOLDER": {
+    "ESCRIBE_TU_MAIL": "Type your email here",
+    "ESCRIBE_PASSWORD": "Type your password here",
+    "SOBRETI": "Here you can tell us anything you want about yourself!",
+    "DONDE_COMIENZA": "Where does the trip start?",
+    "HASTA_DONDE": "Where is the trip to?",
+    "NUM_PLAZAS": "Number of seats",
+    "BUSCA_LOCALIDAD": "Search for a location",
+    "EMAIL_EJEMPLO": "email@example.com"
+  },
   "__MiPerfil": "Componente MI PERFIL - /mi-perfil --------- FINALIZADO agosto 2026",
-  "MIPERFIL": {
+"MIPERFIL": {
     "TITULO": "My profile",
-    "DESCRIPCION": "In this section you can check and modify your personal information, as well as add your vehicles and travel preferences",
-    "BTN_GUARDAR_HELP": "Saves any changes made to your profile",
+    "DESCRIPCION": "In this section, you can view and edit your personal information, as well as add your vehicles and travel preferences",
+    "BTN_GUARDAR_HELP": "Save any changes made to your profile",
     "INFO_PERSONAL": {
       "TITULO": "Personal information",
-      "BTN_ANADIR_FOTO": "Add or change profile picture",
       "ALT_IMG_PERFIL": "Your profile picture is shown here",
-      "BTN_ELIMINAR_FOTO": "Delete profile picture",
-      "BTN_PERFIL_PUBLICO": "Here you can view your public profile",
-      "BTN_PERFIL_PUBLICO_TEXTO": "This is how others see me",
+
       "LABEL_NOMBRE": "First name",
+      "NOMBRE_OBLIGATORIO": "First name is required",
       "LABEL_APELLIDOS": "Last name",
+      "APELLIDOS_OBLIGATORIO": "Last name is required",
       "PRONOMBRE": {
         "LABEL": "Pronoun",
-        "INFO": "A word we use to refer to a person without saying their name. Each person can choose the pronouns they feel comfortable with, such as he, she, or they.",
+        "INFO": "A word we use to refer to a person without saying their name. Everyone can choose the pronouns they feel comfortable with, such as he, she, or they.",
         "AYUDA": "Options to choose your pronoun are shown",
         "ESCOGE_OPCION": "Choose your pronoun",
-        "OPC_EL": "He / He / Him",
-        "OPC_ELLA": "She / She / Her",
-        "OPC_ELLE": "They / They / Them",
-        "OPC_OTROS": "Others",
-        "OPC_NOUSO": "I use none",
-        "OPC_NORESPONDO": "Prefer not to answer"
+        "OPC_EL": "Él / He / Him",
+        "OPC_ELLA": "Ella / She / Her",
+        "OPC_ELLE": "Elle / They / Them",
+        "OPC_OTROS": "Other",
+        "OPC_NOUSO": "I don't use any",
+        "OPC_NORESPONDO": "Prefer not to say"
       },
       "LABEL_FECHANACIMIENTO": "Date of birth",
       "LABEL_EDAD": "Age",
       "LABEL_SOBRETI": "About you",
-      "PLACEHOLDER_SOBRETI": "Here you can tell us whatever you want about yourself!",
-      "AYUDA_SOBRETI": "Area for you to write free text",
+      "AYUDA_SOBRETI": "Area where you can write free text",
       "CARACTERES": "Characters used",
       "SPINNER_TRADUCIENDO": "Translating..."
     },
-
     "PREF_VIAJE": {
       "LABEL": "My travel preferences",
-      "SUBTITULO": "When I travel I prefer...",
-      "OPC_HABLAR": "To talk",
+      "SUBTITULO": "When I travel, I prefer...",
+      "OPC_HABLAR": "To chat",
       "OPC_MUSICA": "To listen to music",
       "OPC_DORMIR": "To sleep",
-      "OPC_SILENCIO": "To go in silence",
+      "OPC_SILENCIO": "To travel in silence",
       "LABEL_OTRAS": "Other travel preferences",
       "MASCOTAS": "Pets allowed / I can travel with my pet",
       "FUMAR": "Smoking allowed"
+    },
+    "PREF_IA": {
+      "LABEL": "Your interests for AI",
+      "SUBTITULO": "Select your favorite plans and destinations to receive better trip suggestions:",
+      "PLAYA": "Beach and coastal getaways",
+      "OCIO_NOCTURNO": "Nightlife and festivals / Pride",
+      "CULTURA": "Culture, museums, and street art",
+      "RURAL": "Nature and rural getaways"
     }
   },
   "TABLA_VEHICULOS": {

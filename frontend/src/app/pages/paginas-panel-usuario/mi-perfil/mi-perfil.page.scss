@@ -3,45 +3,16 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 2rem;
   width: 100%;
-  flex-wrap: nowrap;
   text-align: center;
   position: relative;
   margin: 0 auto;
 }
 
-.position-relative {
-  position: relative;
-}
-
 .modal_eliminar {
   width: 200px;
-}
-
-.lista_sugerencias {
-  max-height: 220px;
-  overflow-y: auto;
-  margin-top: 2px;
-
-  .list-group-item {
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-
-    &:hover,
-    &.active {
-      background-color: #F0D7B4 !important;
-      color: black !important;
-    }
-  }
-}
-
-::ng-deep app-selector-general input,
-::ng-deep app-selector-general select {
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
 }
 
 #input-pronombre {
@@ -51,17 +22,7 @@
   }
 }
 
-.flecha_selector {
-  right: 15px;
-  top: 67%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-
-
-
-.fila-foto>.col-auto {
+.fila-foto > .col-auto {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -109,10 +70,10 @@
 /* Botón de eliminar */
 .btn_delete {
   background-color: #e0b6b6 !important;
-}
 
-.btn_delete:hover {
-  background-color: #f0d7b4 !important;
+  &:hover {
+    background-color: #f0d7b4 !important;
+  }
 }
 
 /* Botón "Así me ven los demás" */
@@ -127,21 +88,15 @@
   padding: 8px 16px;
   transition: background-color 0.3s;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
+
+  &:hover {
+    background-color: #e0a667;
+  }
 }
-
-.ver-perfil-btn:hover {
-  background-color: #e0a667;
-}
-
-
-
 
 .btn_bg {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
 }
-
-
-
 
 .container-fluid input,
 .container-fluid select,
@@ -167,14 +122,11 @@
   display: flex;
   flex: 0 0 100%;
   max-width: 500px;
-  /* Limita el ancho para que no se expanda demasiado de forma extraña */
   gap: 20px;
   justify-content: center;
   align-items: center;
   margin: 0 auto;
-  /* Centra la columna entera en el contenedor padre */
 
-  /* Asegura que los bloques individuales de cada input tengan un ancho equilibrado y centrado */
   .mb-3:not(.cajon_edad) {
     flex: 1.5;
     display: flex;
@@ -197,17 +149,10 @@
     input {
       width: 100%;
       max-width: 80px;
-      /* <--- Aquí defines el ancho reducido exclusivo para la edad */
       text-align: center;
     }
   }
 }
-
-
-
-
-
-
 
 .fila-datos .col-nombre-apellidos ion-col,
 .fila-datos .col-pronombre ion-col {
@@ -221,17 +166,13 @@
 
 /* Estilos específicos para móviles */
 @media (max-width: 576px) {
-
   .fila-foto {
     gap: 1rem;
-
     justify-content: center;
     align-items: center;
     flex-wrap: nowrap;
-
   }
 
-  /* === Fila de foto y botones === */
   .img_container {
     width: 80px;
     height: 80px;
@@ -258,7 +199,6 @@
     height: 32px;
   }
 
-  /* Botón "Así me ven los demás" */
   .ver-perfil-btn {
     width: 210px;
     font-weight: 100;
@@ -271,19 +211,16 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
   }
 
-
-
-  /* Contenedor de los selectores */
   .fila-selectores {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-  }
 
-  .fila-selectores .col-pronombre,
-  .fila-selectores .col-genero {
-    flex: 0 0 50%;
-    max-width: 100%;
+    .col-pronombre,
+    .col-genero {
+      flex: 0 0 50%;
+      max-width: 100%;
+    }
   }
 
   .col-orientacion {
@@ -293,17 +230,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
 
-  .col-orientacion label {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    text-align: center;
+    label {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+    }
   }
-
 
   .fila-selectores select {
     width: 100% !important;
@@ -321,12 +257,10 @@
     width: 60px;
   }
 
-
   .custom-responsive-modal {
     width: 800px;
     max-width: 800px;
   }
-
 }
 
 @media (max-width: 992px) {
@@ -344,12 +278,9 @@
 
 /* móviles (pantallas menores a 768px) */
 @media (max-width: 767px) {
-
   ::ng-deep .custom-responsive-modal .mat-mdc-dialog-container,
   ::ng-deep .custom-responsive-modal .mat-dialog-container {
-
     max-width: 92vw !important;
-    /* Ocupa casi todo el ancho de la pantalla del móvil */
     width: 92vw !important;
     margin: 0 auto !important;
   }
@@ -357,11 +288,9 @@
 
 /* pantallas medianas y grandes (tablets y PC) */
 @media (min-width: 768px) {
-
   ::ng-deep .custom-responsive-modal .mat-mdc-dialog-container,
   ::ng-deep .custom-responsive-modal .mat-dialog-container {
     max-width: 500px !important;
-    /* Ancho fijo máximo en ordenadores */
     width: 100% !important;
   }
 }

@@ -181,22 +181,27 @@ def detectar_idioma():
 
         if not idioma_del_texto:
             return jsonify({"Error": "No se proporcionó texto"}), 400
+        
+        url = f"https://translation.googleapis.com/language/translate/v2/detect?key={googleapykey}"
+        payload = {"q": idioma_del_texto}
 
-        response = translate_client.detect_language(
-            content=idioma_del_texto,
-            parent=PARENT,
-            mime_type="text/plain",
-        )
+        response = requests.post(url, json=payload, timeout=5.0)
+        response.raise_for_status()
+        data = response.json()
+        
+        detections = data.get('data', {}).get('detections', [[]])[0]
+        if not detections:
+            return jsonify({"error": "No se pudo detectar el idioma"}), 500
+
         resultado = {
-            "idioma": response.languages[0].language_code,
-            "confianza": response.languages[0].confidence
+            "idioma": detections[0].get('language'),
+            "confianza": detections[0].get('confidence', 1.0)
         }
         return jsonify(resultado), 200
 
     except Exception as e:
         print(f"Error en detectar_idioma: {e}")
         return jsonify({"error": str(e)}), 500
-    
 
 
 # Función para la traducción dinámica de textos libres (comentarios, detalles viaje, etc) #
@@ -215,7 +220,7 @@ def translate_text():
         objetoRecibido = request.get_json()
         textoATraducir = objetoRecibido.get('texto')
         idioma_destino = objetoRecibido.get('idioma_destino')
-        idioma_origen = objetoRecibido.get('idioma_origen')  # Opcional
+        idioma_origen = objetoRecibido.get('idioma_origen') 
 
         if not textoATraducir or not idioma_destino:
             return jsonify({"error": "Faltan parámetros 'texto' o 'idioma_destino'"}), 400
@@ -223,18 +228,24 @@ def translate_text():
         if idioma_origen and idioma_origen == idioma_destino:
             return jsonify({'texto_traducido': textoATraducir}), 200
 
-        peticion_google = {
-            "parent": PARENT,
-            "contents": [textoATraducir],
-            "mime_type": "text/plain",
-            "target_language_code": idioma_destino,
+        url = f"https://translation.googleapis.com/language/translate/v2?key={googleapykey}"
+        payload = {
+            "q": textoATraducir,
+            "target": idioma_destino,
+            "format": "text"
         }
-
         if idioma_origen:
-            peticion_google["source_language_code"] = idioma_origen
+            payload["source"] = idioma_origen
 
-        response = translate_client.translate_text(request=peticion_google)
-        texto_final = response.translations[0].translated_text
+        response = requests.post(url, json=payload, timeout=5.0)
+        response.raise_for_status()
+        data = response.json()
+
+        translations = data.get('data', {}).get('translations', [])
+        if not translations:
+            return jsonify({"error": "No se pudo traducir el texto"}), 500
+
+        texto_final = translations[0].get('translatedText')
 
         return jsonify({'texto_traducido': texto_final}), 200
 

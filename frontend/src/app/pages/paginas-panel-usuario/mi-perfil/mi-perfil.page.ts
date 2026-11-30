@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, ViewChild, ChangeDetectionStrateg
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import {  NavController, IonContent, IonRow, IonCol } from '@ionic/angular/standalone';
+import { NavController, IonContent, IonRow, IonCol } from '@ionic/angular/standalone';
 import { MatDivider } from '@angular/material/divider';
 import { Usuario } from '../../../models/user/usuario.model';
 import { NavbarComponent } from '../../../shared/navbar/navbar.component';
@@ -28,7 +28,10 @@ import { SelectorGeneralComponent } from '../../../components/selector-general/s
   templateUrl: './mi-perfil.page.html',
   styleUrls: ['./mi-perfil.page.scss'],
   standalone: true,
-  imports: [IonCol, IonRow, IonContent,
+  imports: [
+    IonCol,
+    IonRow,
+    IonContent,
     CommonModule,
     FormsModule,
     TranslateModule,
@@ -220,11 +223,15 @@ export class MiPerfilPage implements OnInit {
         this.translate.onLangChange.subscribe((idiomaCambiado) => {
           this.lang = idiomaCambiado.lang;
           console.log('El idioma ha cambiado a:', this.lang);
-          this.detectarIdioma_traducirTexto(this.bioEditada);
+          const textoLimpio = this.bioEditada ? this.bioEditada.trim() : '';
+          if (textoLimpio !== '') {
+            this.detectarIdioma_traducirTexto(textoLimpio);
+          } else {
+            this.spinnerActivo = false;
+          }
 
           const prefsUsuario = usuario.preferencias as any;
           if (prefsUsuario && typeof prefsUsuario === 'object' && !Array.isArray(prefsUsuario)) {
-            // Si ya usa la nueva estructura por bloques
             this.preferenciasSeleccionadas = prefsUsuario.convivencia_viaje || [];
             this.interesesOcioSeleccionados = prefsUsuario.intereses_ocio || [];
           } else {
@@ -331,6 +338,15 @@ export class MiPerfilPage implements OnInit {
   // Llamar a esta función cuando haya un cambio en los inputs o checkboxes
   onInputChange() {
     this.checkForChanges();
+  }
+
+  onBioChange(){
+    this.onInputChange();
+    const textoLimpio = this.bioEditada ? this.bioEditada.trim() : '';
+    if (textoLimpio === ''){
+      return
+    }
+    this.detectarIdioma_traducirTexto(textoLimpio);
   }
 
   //Para detectar cambios en los checkbox de preferencias
@@ -516,11 +532,16 @@ export class MiPerfilPage implements OnInit {
           this.perfilSinFoto = false;
           if (response && response.url) {
             this.imagenPerfilUsuario = response.url;
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Datos guardados',
-              detail: 'La imagen de perfil se ha actualizado correctamente.',
-            });
+            this.translate
+              .get(['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO', 'AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL'])
+              .subscribe((translations) => {
+                this.messageService.add({
+                  severity: 'success',
+                  summary: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO'],
+                  detail: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL'],
+                  life: 2000,
+                });
+              });
           }
           this.obtenerUsuarioPorID(usuarioId);
         },
@@ -549,20 +570,30 @@ export class MiPerfilPage implements OnInit {
         this.cargando = false;
         this.perfilSinFoto = true;
 
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Foto eliminada',
-          detail: 'La foto de perfil se ha eliminado correctamente.',
-        });
+        this.translate
+          .get(['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO', 'AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL_ELIMINADA'])
+          .subscribe((translations) => {
+            this.messageService.add({
+              severity: 'success',
+              summary: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO'],
+              detail: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL_ELIMINADA'],
+              life: 2000,
+            });
+          });
       },
       error: (err) => {
         this.cargando = false;
         console.error('Error al eliminar la foto de perfil:', err);
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'No se pudo eliminar la imagen del perfil.',
-        });
+         this.translate
+          .get(['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO', 'AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL_ELIMINADA'])
+          .subscribe((translations) => {
+            this.messageService.add({
+              severity: 'error',
+              summary: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.ERROR'],
+              detail: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.ERROR_ELIMINAR_FOTO_PERFIL'],
+              life: 2000,
+            });
+          });
       },
     });
   }
