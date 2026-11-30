@@ -59,6 +59,10 @@
     "TITULO": "My profile",
     "DESCRIPCION": "In this section, you can view and edit your personal information, as well as add your vehicles and travel preferences",
     "BTN_GUARDAR_HELP": "Save any changes made to your profile",
+    "MODAL_ELIMINAR_FOTO": {
+      "TITULO": "ATTENTION: You are about to delete your profile picture!",
+      "MENSAJE": "Are you sure you want to delete your profile picture?"
+    },
     "INFO_PERSONAL": {
       "TITULO": "Personal information",
       "ALT_IMG_PERFIL": "Your profile picture is shown here",
