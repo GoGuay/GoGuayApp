@@ -7,6 +7,45 @@
   min-height: 308px;
 }
 
+.valor-localidad-fijo {
+  display: flex !important;
+  align-items: center;
+  height: 40px !important;
+
+  /* Recortamos por la izquierda (desplazamiento) y por la derecha (ancho total) */
+  width: calc(100% - 40px) !important; /* Restamos espacio total para que no llegue hasta el extremo */
+  margin-left: 20px !important;        /* Espacio de separación respecto al label de la izquierda */
+
+  padding: 0 16px !important;
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #222;
+  box-sizing: border-box;
+}
+
+.flex-grow-1 app-selector-general {
+  display: block;
+  width: 100%;
+
+  ::ng-deep input,
+  ::ng-deep .select-container,
+  ::ng-deep .input-wrapper {
+    height: 40px !important;
+    min-height: 40px !important;
+
+    /* Aseguramos que el input empiece a la misma distancia exacta */
+    padding-left: 20px !important;
+    padding-right: 16px !important;
+
+    margin: 0 !important;
+    border-radius: 25px !important;
+    box-sizing: border-box !important;
+  }
+}
+
 .white-header {
   background-color: #e9edd5 !important;
   color: black !important;

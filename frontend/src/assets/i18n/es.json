@@ -78,11 +78,9 @@
     "MIPERFIL": {
       "ANADIR_FOTO_PERFIL_MATTOOLTIP": "Añadir o cambiar la foto de perfil",
       "ANADIR_FOTO_PERFIL_ARIALABEL": "Añadir o cambiar la foto de perfil",
-
       "ELIMINAR_FOTO_PERFIL_MATTOOLTIP": "Eliminar la foto de perfil",
       "ELIMINAR_FOTO_PERFIL_ARIALABEL": "Eliminar la foto de perfil",
       "ASI_ME_VEN_LOS_DEMAS": "Así me ven los demás",
-
       "GUARDAR": "Guardar"
     },
     "TABLAVEHICULOS": {
