@@ -1,5 +1,6 @@
 /* == CONTENEDOR GENERAL Y TITULOS == */
 .container-fluid {
+
   input,
   select,
   .bio {
@@ -24,7 +25,8 @@
   text-align: center;
   position: relative;
   margin: 0 auto;
-  > .col-auto {
+
+  >.col-auto {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -64,6 +66,7 @@
 
 .btn_delete {
   background-color: #e0b6b6 !important;
+
   &:hover {
     background-color: #f0d7b4 !important;
   }
@@ -97,11 +100,17 @@
   flex-wrap: nowrap;
   gap: 10px;
   width: 100%;
+
   .col-nombre-apellidos ion-col,
   .col-pronombre ion-col {
     flex: 1;
     min-width: 0;
   }
+}
+
+.col-orientacion label,
+.col-orientacion .label-selector {
+  white-space: nowrap !important;
 }
 
 
@@ -114,22 +123,35 @@
 
 
 /* == FILA DE SELECTORES (PRONOMBRE, GÉNERO, ORIENTACIÓN) == */
-  .fila-selectores {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+.fila-selectores {
+  display: flex;
+  flex-direction: row;        /* Por defecto en horizontal */
+  flex-wrap: nowrap;          /* Evita que bajen por defecto */
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
 
-   .col-pronombre,
+  .col-pronombre,
   .col-genero,
   .col-orientacion {
-    flex: 1;
+    flex: 1 !important;
     min-width: 0;
     text-align: center;
   }
-  }
+}
 
-  /* == FECHA DE NACIMIENTO, EDAD Y SOBRE TÍ (BIOGRAFÍA) == */
-  .col_fecha_edad {
+/* Forzamos que la etiqueta no rompa el texto en tablets y PC */
+.col-orientacion {
+  label,
+  span,
+  .label-selector {
+    font-size: 0.85rem !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* == FECHA DE NACIMIENTO, EDAD Y SOBRE TÍ (BIOGRAFÍA) == */
+.col_fecha_edad {
   display: flex;
   flex: 0 0 100%;
   max-width: 500px;
@@ -170,9 +192,10 @@
   width: 200px;
 }
 
- /* == MEDIA QUERIES (RESPONSIVE) == */
- /* Estilos específicos para móviles */
+/* == MEDIA QUERIES (RESPONSIVE) == */
+/* Estilos específicos para móviles */
 @media (max-width: 576px) {
+
   .fila-foto {
     gap: 1rem;
     justify-content: center;
@@ -218,65 +241,16 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
   }
 
-
-
-  .col-orientacion {
-    flex: 0 0 70%;
-    max-width: 70%;
-    margin: 10px auto 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    label {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      text-align: center;
-    }
-  }
-
-  .fila-selectores select {
-    width: 100% !important;
-    font-size: 0.8rem !important;
-  }
-
   .line {
     border-right: none !important;
     border-bottom: none !important;
     padding-bottom: 0 !important;
     margin-bottom: 0 !important;
   }
-
-  .input_edad {
-    width: 60px;
-  }
-
-  .custom-responsive-modal {
-    width: 800px;
-    max-width: 800px;
-  }
 }
 
 @media (max-width: 992px) {
-  .fila-selectores {
-    flex-wrap: wrap; /* Permite que salten de línea en pantallas estrechas */
-    justify-content: center;
-    gap: 15px;
 
-    /* En móvil, cada selector ocupa el 100% del ancho y se colocan en fila indiviudal (uno debajo del otro) */
-    .col-pronombre,
-    .col-genero,
-    .col-orientacion {
-      flex: 0 0 100%;
-      max-width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-  }
   .line {
     border-right: 2px dashed rgba(224, 166, 103, 0.4) !important;
   }
@@ -291,6 +265,16 @@
 
 /* móviles (pantallas menores a 768px) */
 @media (max-width: 767px) {
+  .col-orientacion {
+    margin: 0 !important;
+  }
+
+
+
+  .fila-selectores select,
+  .fila-selectores app-selector-general {
+    width: 100% !important;
+  }
 
   ::ng-deep .custom-responsive-modal .mat-mdc-dialog-container,
   ::ng-deep .custom-responsive-modal .mat-dialog-container {
@@ -301,39 +285,83 @@
 }
 
 /* pantallas medianas y grandes (tablets y PC) */
+@media (max-width: 768px) {
+  .fila-selectores {
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    .col-pronombre,
+    .col-genero,
+    .col-orientacion {
+      flex: 0 0 100% !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+  }
+
+  .col-orientacion {
+    margin: 0 !important;
+
+  }
+
+  .fila-selectores select,
+  .fila-selectores app-selector-general {
+    width: 100% !important;
+  }
+
+
+  ::ng-deep .custom-responsive-modal .mat-mdc-dialog-container,
+  ::ng-deep .custom-responsive-modal .mat-dialog-container {
+    max-width: 92vw !important;
+    width: 92vw !important;
+    margin: 0 auto !important;
+  }
+}
+
 @media (min-width: 768px) {
+  .col-orientacion {
+    label,
+    span,
+    .label-selector {
+      font-size: 0.85rem !important;
+      white-space: nowrap !important;
+    }
+  }
+
+  .fila-selectores {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 15px;
+
+    .col-pronombre,
+    .col-genero,
+    .col-orientacion {
+      flex: 1 !important;
+      width: auto !important;
+    }
+  }
+
   ::ng-deep .custom-responsive-modal .mat-mdc-dialog-container,
   ::ng-deep .custom-responsive-modal .mat-dialog-container {
     max-width: 500px !important;
     width: 100% !important;
   }
-  .fila-selectores {
-    flex-wrap: wrap; /* Permite que salten de línea en pantallas estrechas */
-    justify-content: center;
-    gap: 15px;
-
-    /* En móvil, cada selector ocupa el 100% del ancho y se colocan en fila indiviudal (uno debajo del otro) */
-    .col-pronombre,
-    .col-genero,
-    .col-orientacion {
-      flex: 0 0 100%;
-      max-width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-  }
-
-
 }
 
-
-// #input-pronombre {
-//   &::placeholder {
-//     font-size: 0.99rem;
-//     opacity: 0.7;
-//   }
-// }
-
-
+@media (min-width: 576px) {
+  .container-fluid {
+    max-width: 100% !important;
+    width: 95% !important;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .col-orientacion{
+    font-size: 0.96rem;
+  }
+}
 

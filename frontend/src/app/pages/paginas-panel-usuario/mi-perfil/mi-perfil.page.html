@@ -261,7 +261,7 @@
                   [(ngModel)]="bioEditada"
                   name="bio"
                   aria-describedby="bioHelp"
-                  (ngModelChange)="onBioChange()"
+                  (ngModelChange)="onInputChange()"
                 ></textarea>
                 @if (spinnerActivo) {
                 <app-spinner
@@ -531,7 +531,7 @@
           [disabled]="!botonHabilitado"
           (click)="editarDatos()"
         >
-          {{'BOTON.GUARDAR' | translate}}
+          {{'BOTONES.MIPERFIL.GUARDAR' | translate}}
         </button>
       </div>
     </ion-row>
