@@ -162,6 +162,10 @@ export class PrimerPasoComponent implements OnInit {
           this.calcularHoraMinima();
         }
 
+        if (viajeActualizado.coche !== undefined){
+          this.cocheSeleccionado = viajeActualizado.coche
+        }
+
         this.cdr.detectChanges();
       }
     });
