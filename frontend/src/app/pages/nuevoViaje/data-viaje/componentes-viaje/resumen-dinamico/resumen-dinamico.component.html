@@ -1,356 +1,372 @@
 <div class="container resumen-container">
-  @if (!isDesktop) {
-    <div class="d-flex justify-content-center mb-2 d-md-none">
-      <button
-        type="button"
-        mat-stroked-button
-        class="btn-toggle-resumen"
-        (click)="toggleResumenMobile()"
-      >
+  <div class="resumen-content">
+    <div
+      class="container"
+      id="resumen_viaje"
+      role="region"
+      [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.RESUMEN_VIAJE' | translate"
+    >
+      <div class="d-flex justify-content-center">
         <i
-          class="fi"
-          [ngClass]="mostrarResumenMobile ? 'fi-rr-eye-crossed' : 'fi-rr-eye'"
+          class="fi fi-rr-marker me-1"
+          aria-hidden="true"
         ></i>
-        {{ mostrarResumenMobile ? 'Ocultar resumen' : 'Ver resumen del viaje' }}
-      </button>
-    </div>
-  }
-
-  @if (isDesktop || (!isDesktop && mostrarResumenMobile)) {
-    <div class="resumen-content">
+        <ion-label>{{ 'NUEVOVIAJE.RESUMEN_DINAMICO.RESUMEN_VIAJE' | translate }}</ion-label>
+      </div>
       <div
-        class="container"
-        id="resumen_viaje"
+        class="ion-padding"
+        slot="content"
       >
-        <div class="d-flex justify-content-center">
-          <i class="fi fi-rr-marker me-1"></i>
-          <ion-label>{{ 'NUEVOVIAJE.RESUMEN_DINAMICO.RESUMEN_VIAJE' | translate }}</ion-label>
-        </div>
-        <div
-          class="ion-padding"
-          slot="content"
-        >
-          <div class="container d-flex justify-content-center dialog-animate">
-            <div class="row w-100">
-              <!-- Columna izquierda -->
-              <div class="col-md-6 col-12">
-                <ul>
-                  <!-- Origen -->
-                  <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
-                    <div class="d-flex align-items-center w-100 position-relative">
-                      <i class="fi fi-rr-spain-map me-1 flex-shrink-0"></i>
-                      <strong class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.NUEVO_VIAJE.ORIGEN' | translate }}</strong>
-                      <div class="flex-grow-1 min-width-0 d-flex">
-                        @if (!editandoOrigen) {
-                          <span class="text-truncate valor-localidad-fijo">
-                            {{ currentViajeData?.origen }}
-                          </span>
-                        }
-                        @if (editandoOrigen) {
-                          <div class="w-100">
-                            <app-selector-general
-                              idUnico="input-origen"
-                              placeholderKey="PLACEHOLDER.DONDE_COMIENZA"
-                              [opciones]="origenCtrl.sugerencias"
-                              [(ngModel)]="origenCtrl.valorTexto"
-                              [soloLectura]="false"
-                              [mostrarFlechaSelector]="false"
-                              (seleccionCambiada)="
-                                buscadorLocalidadesService.seleccionarLocalidad(origenCtrl, $event);
-                                esSeleccionOrigenValida = true;
-                                guardarOrigen()
-                              "
-                              (alAbrir)="origenCtrl.estaActivo = true"
-                              (textoCambiado)="
-                                buscadorLocalidadesService.obtenerSugerencias(origenCtrl, $event); esSeleccionOrigenValida = false
-                              "
-                            ></app-selector-general>
-                          </div>
-                        }
-                      </div>
-                      <div class="botones_editar ms-2 d-flex align-items-center">
-                        @if (!editandoOrigen) {
-                          <button
-                            type="button"
-                            class="icon-btn"
-                            (click)="activarEdicionOrigen()"
-                            title="Editar origen"
-                          >
-                            <i class="fi fi-rr-pencil"></i>
-                          </button>
-                        }
-                        @if (editandoOrigen) {
-                          <button
-                            type="button"
-                            class="icon-btn text-dark"
-                            (click)="cancelarEdicionOrigen()"
-                            title="Cancelar"
-                          >
-                            <i class="fi fi-rr-circle-xmark"></i>
-                          </button>
-                        }
-                      </div>
+        <div class="container d-flex justify-content-center dialog-animate">
+          <div class="row w-100">
+            <!-- Columna izquierda -->
+            <div class="col-md-6 col-12">
+              <ul class="list-unstyled">
+                <!-- Origen -->
+                <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
+                  <div class="d-flex align-items-center w-100 position-relative">
+                    <i
+                      class="fi fi-rr-spain-map me-1 flex-shrink-0"
+                      aria-hidden="true"
+                    ></i>
+                    <strong
+                      id="label-origen"
+                      class="me-2 text-nowrap flex-shrink-0"
+                    >
+                      {{ 'NUEVOVIAJE.NUEVO_VIAJE.ORIGEN' | translate }}
+                    </strong>
+                    <div class="flex-grow-1 min-width-0 d-flex">
+                      @if (!editandoOrigen) {
+                        <span
+                          class="text-truncate valor-localidad-fijo"
+                          aria-live="polite"
+                        >
+                          {{ currentViajeData?.origen }}
+                        </span>
+                      }
+                      @if (editandoOrigen) {
+                        <div class="w-100">
+                          <app-selector-general
+                            idUnico="input-origen"
+                            placeholderKey="PLACEHOLDER.DONDE_COMIENZA"
+                            [opciones]="origenCtrl.sugerencias"
+                            [(ngModel)]="origenCtrl.valorTexto"
+                            [soloLectura]="false"
+                            [mostrarFlechaSelector]="false"
+                            aria-labelledby="label-origen"
+                            (seleccionCambiada)="
+                              buscadorLocalidadesService.seleccionarLocalidad(origenCtrl, $event);
+                              esSeleccionOrigenValida = true;
+                              guardarOrigen()
+                            "
+                            (alAbrir)="origenCtrl.estaActivo = true"
+                            (textoCambiado)="
+                              buscadorLocalidadesService.obtenerSugerencias(origenCtrl, $event); esSeleccionOrigenValida = false
+                            "
+                          ></app-selector-general>
+                        </div>
+                      }
                     </div>
-                  </li>
-                  <!-- Destino -->
-                  <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
-                    <div class="d-flex align-items-center w-100 position-relative">
-                      <i class="fi fi-rr-spain-map me-1 flex-shrink-0"></i>
-                      <strong class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.NUEVO_VIAJE.DESTINO' | translate }}</strong>
-                      <div class="flex-grow-1 min-width-0 d-flex">
-                        @if (!editandoDestino) {
-                          <span class="text-truncate valor-localidad-fijo">
-                            {{ currentViajeData?.destino }}
-                          </span>
-                        }
-                        @if (editandoDestino) {
-                          <div class="w-100">
-                            <app-selector-general
-                              idUnico="input-destino"
-                              placeholderKey="PLACEHOLDER.HASTA_DONDE"
-                              [opciones]="destinoCtrl.sugerencias"
-                              [(ngModel)]="destinoCtrl.valorTexto"
-                              [soloLectura]="false"
-                              [mostrarFlechaSelector]="false"
-                              (seleccionCambiada)="
-                                buscadorLocalidadesService.seleccionarLocalidad(destinoCtrl, $event);
-                                esSeleccionDestinoValida = true;
-                                guardarDestino()
-                              "
-                              (alAbrir)="destinoCtrl.estaActivo = true"
-                              (textoCambiado)="
-                                buscadorLocalidadesService.obtenerSugerencias(destinoCtrl, $event); esSeleccionDestinoValida = false
-                              "
-                            ></app-selector-general>
-                          </div>
-                        }
-                      </div>
-                      <div class="botones_editar ms-2 d-flex align-items-center">
-                        @if (!editandoDestino) {
-                          <button
-                            type="button"
-                            class="icon-btn"
-                            (click)="activarEdicionDestino()"
-                            title="Editar destino"
-                          >
-                            <i class="fi fi-rr-pencil"></i>
-                          </button>
-                        }
-                        @if (editandoDestino) {
-                          <button
-                            type="button"
-                            class="icon-btn text-dark"
-                            (click)="cancelarEdicionDestino()"
-                            title="Cancelar"
-                          >
-                            <i class="fi fi-rr-circle-xmark"></i>
-                          </button>
-                        }
-                      </div>
+                    <div class="botones_editar ms-2 d-flex align-items-center">
+                      @if (!editandoOrigen) {
+                        <button
+                          type="button"
+                          class="icon-btn"
+                          (click)="activarEdicionOrigen()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_ORIGEN' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_ORIGEN' | translate"
+                        >
+                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                        </button>
+                      }
+                      @if (editandoOrigen) {
+                        <button
+                          type="button"
+                          class="icon-btn text-dark"
+                          (click)="cancelarEdicionOrigen()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_SALIDA' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_SALIDA' | translate"
+                        >
+                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      }
                     </div>
-                  </li>
-                  <!-- Coche Seleccionado -->
-                  <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
-                    <div class="d-flex align-items-center w-100 position-relative">
-                      <i class="fi fi-rr-car me-1 flex-shrink-0"></i>
-                      <strong class="me-2 text-nowrap flex-shrink-0">
-                        {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.COCHE_SELECCIONADO' | translate }}
-                      </strong>
-                      <div class="flex-grow-1 min-width-0 d-flex">
-                        @if (!editandoCoche) {
-                          <span class="text-truncate valor-localidad-fijo">
-                            {{ currentViajeData?.coche?.marca }} {{ currentViajeData?.coche?.modelo }}
-                          </span>
-                        }
-                        @if (editandoCoche) {
-                          <div class="w-100">
-                            <app-selector-general
-                              idUnico="input-coche-resumen"
-                              placeholderKey="NUEVOVIAJE.PRIMER_PASO.COCHE_PARA_VIAJAR"
-                              [opciones]="opcionesVehiculos"
-                              [ngModel]="cocheSeleccionadoEdicion"
-                              [valor]="cocheSeleccionadoEdicion"
-                              [soloLectura]="true"
-                              [mostrarFlechaSelector]="true"
-                              (seleccionCambiada)="onCocheCambiado($event); guardarCoche()"
-                            ></app-selector-general>
-                          </div>
-                        }
-                      </div>
-                      <div class="botones_editar ms-2 d-flex align-items-center">
-                        @if (!editandoCoche) {
-                          <button
-                            type="button"
-                            class="icon-btn"
-                            (click)="activarEdicionCoche()"
-                            title="Editar coche"
-                          >
-                            <i class="fi fi-rr-pencil"></i>
-                          </button>
-                        }
-                        @if (editandoCoche) {
-                          <button
-                            type="button"
-                            class="icon-btn text-dark"
-                            (click)="cancelarEdicionCoche()"
-                            title="Cancelar"
-                          >
-                            <i class="fi fi-rr-circle-xmark"></i>
-                          </button>
-                        }
-                      </div>
+                  </div>
+                </li>
+
+                <!-- Destino -->
+                <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
+                  <div class="d-flex align-items-center w-100 position-relative">
+                    <i class="fi fi-rr-spain-map me-1 flex-shrink-0" aria-hidden="true"></i>
+                    <strong id="label-destino" class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.NUEVO_VIAJE.DESTINO' | translate }}</strong>
+                    <div class="flex-grow-1 min-width-0 d-flex">
+                      @if (!editandoDestino) {
+                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                          {{ currentViajeData?.destino }}
+                        </span>
+                      }
+                      @if (editandoDestino) {
+                        <div class="w-100">
+                          <app-selector-general
+                            idUnico="input-destino"
+                            placeholderKey="PLACEHOLDER.HASTA_DONDE"
+                            [opciones]="destinoCtrl.sugerencias"
+                            [(ngModel)]="destinoCtrl.valorTexto"
+                            [soloLectura]="false"
+                            [mostrarFlechaSelector]="false"
+                            aria-labelledby="label-destino"
+                            (seleccionCambiada)="
+                              buscadorLocalidadesService.seleccionarLocalidad(destinoCtrl, $event);
+                              esSeleccionDestinoValida = true;
+                              guardarDestino()
+                            "
+                            (alAbrir)="destinoCtrl.estaActivo = true"
+                            (textoCambiado)="
+                              buscadorLocalidadesService.obtenerSugerencias(destinoCtrl, $event); esSeleccionDestinoValida = false
+                            "
+                          ></app-selector-general>
+                        </div>
+                      }
                     </div>
-                  </li>
-                </ul>
-              </div>
-              <!-- Columna derecha -->
-              <div class="col-md-6 col-12">
-                <ul>
-                  <!-- Plazas Disponibles -->
-                  <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
-                    <div class="d-flex align-items-center w-100 position-relative">
-                      <i class="fi fi-rs-users-alt me-1 flex-shrink-0"></i>
-                      <strong class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.NUEVO_VIAJE.PLAZAS_DISPONIBLES' | translate }}</strong>
-                      <div class="flex-grow-1 min-width-0 d-flex">
-                        @if (!editandoPlazas) {
-                          <span class="text-truncate valor-localidad-fijo">
-                            {{ currentViajeData?.plazas }}
-                          </span>
-                        }
-                        @if (editandoPlazas) {
-                          <div class="w-100">
-                            <app-selector-general
-                              idUnico="input-plazas-resumen"
-                              placeholderKey="PLACEHOLDER.NUM_PLAZAS"
-                              [opciones]="opcionesPlazas"
-                              [(ngModel)]="currentViajeData.plazas"
-                              [valor]="currentViajeData.plazas"
-                              [soloLectura]="true"
-                              [mostrarFlechaSelector]="true"
-                              (seleccionCambiada)="onPlazasCambiadas($event); guardarPlazas()"
-                            ></app-selector-general>
-                          </div>
-                        }
-                      </div>
-                      <div class="botones_editar ms-2 d-flex align-items-center">
-                        @if (!editandoPlazas) {
-                          <button
-                            type="button"
-                            class="icon-btn"
-                            (click)="activarEdicionPlazas()"
-                            title="Editar plazas"
-                          >
-                            <i class="fi fi-rr-pencil"></i>
-                          </button>
-                        }
-                        @if (editandoPlazas) {
-                          <button
-                            type="button"
-                            class="icon-btn text-dark"
-                            (click)="cancelarEdicionPlazas()"
-                            title="Cancelar"
-                          >
-                            <i class="fi fi-rr-circle-xmark"></i>
-                          </button>
-                        }
-                      </div>
+                    <div class="botones_editar ms-2 d-flex align-items-center">
+                      @if (!editandoDestino) {
+                        <button
+                          type="button"
+                          class="icon-btn"
+                          (click)="activarEdicionDestino()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_DESTINO' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_DESTINO' | translate"
+                        >
+                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                        </button>
+                      }
+                      @if (editandoDestino) {
+                        <button
+                          type="button"
+                          class="icon-btn text-dark"
+                          (click)="cancelarEdicionDestino()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_DESTINO' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_DESTINO' | translate"
+                        >
+                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      }
                     </div>
-                  </li>
-                  <!-- Fecha de Salida -->
-                  <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
-                    <div class="d-flex align-items-center w-100 position-relative">
-                      <i class="fi fi-rr-calendar me-1 flex-shrink-0"></i>
-                      <strong class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.PRIMER_PASO.FECHA_SELECCIONADA' | translate }}</strong>
-                      <div class="flex-grow-1 min-width-0 d-flex">
-                        @if (!editandoFecha) {
-                          <span class="text-truncate valor-localidad-fijo">
-                            {{ getFormattedDate() }}
-                          </span>
-                        }
-                        @if (editandoFecha) {
-                          <input
-                            [min]="hoy"
-                            type="date"
-                            [(ngModel)]="currentViajeData.fecha_salida"
-                            (ngModelChange)="onFieldChange(); guardarFecha()"
-                            class="form-control selecthour mt-0 w-100"
-                          />
-                        }
-                      </div>
-                      <div class="botones_editar ms-2 d-flex align-items-center">
-                        @if (!editandoFecha) {
-                          <button
-                            type="button"
-                            class="icon-btn"
-                            (click)="activarEdicionFecha()"
-                            title="Editar fecha"
-                          >
-                            <i class="fi fi-rr-pencil"></i>
-                          </button>
-                        }
-                        @if (editandoFecha) {
-                          <button
-                            type="button"
-                            class="icon-btn text-dark"
-                            (click)="cancelarEdicionFecha()"
-                            title="Cancelar"
-                          >
-                            <i class="fi fi-rr-circle-xmark"></i>
-                          </button>
-                        }
-                      </div>
+                  </div>
+                </li>
+                <!-- Coche Seleccionado -->
+                <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
+                  <div class="d-flex align-items-center w-100 position-relative">
+                    <i class="fi fi-rr-car me-1 flex-shrink-0" aria-hidden="true"></i>
+                    <strong id="label-coche" class="me-2 text-nowrap flex-shrink-0">
+                      {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.COCHE_SELECCIONADO' | translate }}
+                    </strong>
+                    <div class="flex-grow-1 min-width-0 d-flex">
+                      @if (!editandoCoche) {
+                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                          {{ currentViajeData?.coche?.marca }} {{ currentViajeData?.coche?.modelo }}
+                        </span>
+                      }
+                      @if (editandoCoche) {
+                        <div class="w-100">
+                          <app-selector-general
+                            idUnico="input-coche-resumen"
+                            placeholderKey="NUEVOVIAJE.PRIMER_PASO.COCHE_PARA_VIAJAR"
+                            [opciones]="opcionesVehiculos"
+                            [ngModel]="cocheSeleccionadoEdicion"
+                            [valor]="cocheSeleccionadoEdicion"
+                            [soloLectura]="true"
+                            [mostrarFlechaSelector]="true"
+                            aria-labelledby="label-coche"
+                            (seleccionCambiada)="onCocheCambiado($event); guardarCoche()"
+                          ></app-selector-general>
+                        </div>
+                      }
                     </div>
-                  </li>
-                  <!-- Hora de Salida -->
-                  <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
-                    <div class="d-flex align-items-center w-100 position-relative">
-                      <i class="fi fi-rr-calendar-clock me-1 flex-shrink-0"></i>
-                      <strong class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.PRIMER_PASO.HORA_SELECCIONADA' | translate }}</strong>
-                      <div class="flex-grow-1 min-width-0 d-flex">
-                        @if (!editandoHora) {
-                          <span class="text-truncate valor-localidad-fijo">
-                            {{ currentViajeData?.hora_salida }}
-                          </span>
-                        }
-                        @if (editandoHora) {
-                          <input
-                            type="time"
-                            [(ngModel)]="currentViajeData.hora_salida"
-                            (ngModelChange)="onFieldChange(); guardarHora()"
-                            class="form-control selecthour mt-0 w-100"
-                          />
-                        }
-                      </div>
-                      <div class="botones_editar ms-2 d-flex align-items-center">
-                        @if (!editandoHora) {
-                          <button
-                            type="button"
-                            class="icon-btn"
-                            (click)="activarEdicionHora()"
-                            title="Editar hora"
-                          >
-                            <i class="fi fi-rr-pencil"></i>
-                          </button>
-                        }
-                        @if (editandoHora) {
-                          <button
-                            type="button"
-                            class="icon-btn text-dark"
-                            (click)="cancelarEdicionHora()"
-                            title="Cancelar"
-                          >
-                            <i class="fi fi-rr-circle-xmark"></i>
-                          </button>
-                        }
-                      </div>
+                    <div class="botones_editar ms-2 d-flex align-items-center">
+                      @if (!editandoCoche) {
+                        <button
+                          type="button"
+                          class="icon-btn"
+                          (click)="activarEdicionCoche()"
+                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_COCHE' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_COCHE' | translate"
+                        >
+                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                        </button>
+                      }
+                      @if (editandoCoche) {
+                        <button
+                          type="button"
+                          class="icon-btn text-dark"
+                          (click)="cancelarEdicionCoche()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_COCHE' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_COCHE' | translate"
+                        >
+                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      }
                     </div>
-                  </li>
-                </ul>
-              </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <!-- Columna derecha -->
+            <div class="col-md-6 col-12">
+              <ul class="list-unstyled">
+                <!-- Plazas Disponibles -->
+                <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
+                  <div class="d-flex align-items-center w-100 position-relative">
+                    <i class="fi fi-rs-users-alt me-1 flex-shrink-0"></i>
+                    <strong id="label-plazas" class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.NUEVO_VIAJE.PLAZAS_DISPONIBLES' | translate }}</strong>
+                    <div class="flex-grow-1 min-width-0 d-flex">
+                      @if (!editandoPlazas) {
+                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                          {{ currentViajeData?.plazas }}
+                        </span>
+                      }
+                      @if (editandoPlazas) {
+                        <div class="w-100">
+                          <app-selector-general
+                            idUnico="input-plazas-resumen"
+                            placeholderKey="PLACEHOLDER.NUM_PLAZAS"
+                            [opciones]="opcionesPlazas"
+                            [(ngModel)]="currentViajeData.plazas"
+                            [valor]="currentViajeData.plazas"
+                            [soloLectura]="true"
+                            [mostrarFlechaSelector]="true"
+                            aria-labelledby="label-plazas"
+                            (seleccionCambiada)="onPlazasCambiadas($event); guardarPlazas()"
+                          ></app-selector-general>
+                        </div>
+                      }
+                    </div>
+                    <div class="botones_editar ms-2 d-flex align-items-center">
+                      @if (!editandoPlazas) {
+                        <button
+                          type="button"
+                          class="icon-btn"
+                          (click)="activarEdicionPlazas()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_PLAZAS' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_PLAZAS' | translate"
+                        >
+                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                        </button>
+                      }
+                      @if (editandoPlazas) {
+                        <button
+                          type="button"
+                          class="icon-btn text-dark"
+                          (click)="cancelarEdicionPlazas()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_PLAZAS' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_PLAZAS' | translate"
+                        >
+                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                </li>
+                <!-- Fecha de Salida -->
+                <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
+                  <div class="d-flex align-items-center w-100 position-relative">
+                    <i class="fi fi-rr-calendar me-1 flex-shrink-0" aria-hidden="true"></i>
+                    <strong id="label-fecha" class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.PRIMER_PASO.FECHA_SELECCIONADA' | translate }}</strong>
+                    <div class="flex-grow-1 min-width-0 d-flex">
+                      @if (!editandoFecha) {
+                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                          {{ getFormattedDate() }}
+                        </span>
+                      }
+                      @if (editandoFecha) {
+                        <input
+                          [min]="hoy"
+                          type="date"
+                          [(ngModel)]="currentViajeData.fecha_salida"
+                          (ngModelChange)="onFieldChange(); guardarFecha()"
+                          class="form-control selecthour mt-0 w-100"
+                          aria-labelledby="label-fecha"
+                        />
+                      }
+                    </div>
+                    <div class="botones_editar ms-2 d-flex align-items-center">
+                      @if (!editandoFecha) {
+                        <button
+                          type="button"
+                          class="icon-btn"
+                          (click)="activarEdicionFecha()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_FECHA_SALIDA' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_FECHA_SALIDA' | translate"
+                        >
+                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                        </button>
+                      }
+                      @if (editandoFecha) {
+                        <button
+                          type="button"
+                          class="icon-btn text-dark"
+                          (click)="cancelarEdicionFecha()"
+                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_FECHA_SALIDA' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_FECHA_SALIDA' | translate"
+                        >
+                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                </li>
+                <!-- Hora de Salida -->
+                <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
+                  <div class="d-flex align-items-center w-100 position-relative">
+                    <i class="fi fi-rr-calendar-clock me-1 flex-shrink-0" aria-hidden="true"></i>
+                    <strong id="label-hora" class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.PRIMER_PASO.HORA_SELECCIONADA' | translate }}</strong>
+                    <div class="flex-grow-1 min-width-0 d-flex">
+                      @if (!editandoHora) {
+                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                          {{ currentViajeData?.hora_salida }}
+                        </span>
+                      }
+                      @if (editandoHora) {
+                        <input
+                          type="time"
+                          [(ngModel)]="currentViajeData.hora_salida"
+                          (ngModelChange)="onFieldChange(); guardarHora()"
+                          class="form-control selecthour mt-0 w-100"
+                          aria-labelledby="label-hora"
+                        />
+                      }
+                    </div>
+                    <div class="botones_editar ms-2 d-flex align-items-center">
+                      @if (!editandoHora) {
+                        <button
+                          type="button"
+                          class="icon-btn"
+                          (click)="activarEdicionHora()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_HORA_SALIDA' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_HORA_SALIDA' | translate"
+                        >
+                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                        </button>
+                      }
+                      @if (editandoHora) {
+                        <button
+                          type="button"
+                          class="icon-btn text-dark"
+                          (click)="cancelarEdicionHora()"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_HORA_SALIDA' | translate"
+                          [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_HORA_SALIDA' | translate"
+                        >
+                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </div>
-  }
+  </div>
 </div>

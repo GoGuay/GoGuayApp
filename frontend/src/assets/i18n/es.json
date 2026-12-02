@@ -231,9 +231,23 @@
       "BOTON_PUBLICAR_TOOLTIP": "Puedes acceder al menú para publicar un nuevo viaje sin necesidad de rellenar los campos anteriores."
     },
     "RESUMEN_DINAMICO": {
-      "RESUMEN_VIAJE": "RESUMEN DEL VIAJE",
+      "RESUMEN_VIAJE": "Resumen del viaje",
       "COCHE_SELECCIONADO": "Coche seleccionado: ",
-      "BOTON_MODIFICAR_VIAJE": "Modificar viaje"
+      "BOTON_MODIFICAR_VIAJE": "Modificar viaje",
+      "EDITAR_ORIGEN": "Editar ciudad de salida",
+      "CANCELAR_EDICION_SALIDA": "Cancelar edición de la ciudad de salida",
+      "EDITAR_DESTINO": "Editar ciudad de destino",
+      "CANCELAR_EDICION_DESTINO": "Cancelar edición de la ciudad de destino",
+      "EDITAR_COCHE": "Editar coche con el que viajaré",
+      "CANCELAR_EDICION_COCHE": "Cancelar edición del coche con el que viajaré",
+      "EDITAR_PLAZAS": "Editar ciudad de destino",
+      "CANCELAR_EDICION_PLAZAS": "Cancelar edición de la ciudad de destino",
+      "EDITAR_FECHA_SALIDA": "Editar la fecha de salida",
+      "CANCELAR_EDICION_FECHA_SALIDA": "Cancelar edición de la fecha de salida",
+      "EDITAR_HORA_SALIDA": "Editar la hora de salida",
+      "CANCELAR_EDICION_HORA_SALIDA":"Cancelar la edición de la hora de salida"
+
+
     },
     "PRIMER_PASO": {
       "ELIGE_FECHA": "Elige la fecha del viaje",
