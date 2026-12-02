@@ -47,6 +47,7 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   valorOriginalPlazas: string = '';
   valorOriginalFecha: string = '';
   valorOriginalHora: string = '';
+  cocheSeleccionadoEdicion: any = null;
 
   copiaViajeData: any = {};
   isDesktop: boolean = false;
@@ -123,7 +124,7 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
     const coche = this.currentViajeData?.coche;
     if (!coche) return '';
     if (typeof coche === 'object'){
-      return coche.matricula ||coche.id || `${coche.marca}-${coche.modelo}-${coche.color}`
+      return coche.matricula || `${coche.marca}-${coche.modelo}-${coche.color}`;
     }
     return coche
   }
@@ -314,9 +315,19 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
     this.editandoDestino = false;
   }
 
-  activarEdicionCoche(): void {
+activarEdicionCoche(): void {
     this.valorOriginalCoche = this.currentViajeData?.coche || null;
     this.editandoCoche = true;
+
+    if (this.currentViajeData?.coche) {
+      this.cocheSeleccionadoEdicion = this.getCocheIdActual();
+    } else {
+      this.cocheSeleccionadoEdicion = '';
+    }
+
+    // --- DEPURACIÓN ---
+    console.log('🔍 Lo que busca el selector (cocheSeleccionadoEdicion):', JSON.stringify(this.cocheSeleccionadoEdicion));
+    console.log('📋 Las opciones disponibles en opcionesVehiculos:', JSON.stringify(this.opcionesVehiculos));
   }
 
   cancelarEdicionCoche(): void {

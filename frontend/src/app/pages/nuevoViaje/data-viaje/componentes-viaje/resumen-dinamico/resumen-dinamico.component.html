@@ -168,8 +168,8 @@
                               idUnico="input-coche-resumen"
                               placeholderKey="NUEVOVIAJE.PRIMER_PASO.COCHE_PARA_VIAJAR"
                               [opciones]="opcionesVehiculos"
-                              [ngModel]="getCocheIdActual()"
-                              [valor]="getCocheIdActual()"
+                              [ngModel]="cocheSeleccionadoEdicion"
+                              [valor]="cocheSeleccionadoEdicion"
                               [soloLectura]="true"
                               [mostrarFlechaSelector]="true"
                               (seleccionCambiada)="onCocheCambiado($event); guardarCoche()"
@@ -333,7 +333,6 @@
                           </button>
                         }
                         @if (editandoHora) {
-
                           <button
                             type="button"
                             class="icon-btn text-dark"
