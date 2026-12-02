@@ -16,7 +16,8 @@ import { ControlLocalidad } from 'src/app/models/control-localidad/control-local
 @Component({
   selector: 'app-resumen-dinamico',
   standalone: true,
-  imports: [IonLabel,
+  imports: [
+    IonLabel,
     MatIconModule,
     MatButtonModule,
     CommonModule,
@@ -30,10 +31,15 @@ import { ControlLocalidad } from 'src/app/models/control-localidad/control-local
   styleUrls: ['./resumen-dinamico.component.scss'],
 })
 export class ResumenDinamicoComponent implements OnInit, OnDestroy {
+  //================
+  // PROPIEDADES Y ESTADOS
+  //================
   userData: Usuario = {} as Usuario;
   currentViajeData: any = {};
   private destroy$ = new Subject<void>();
+  copiaViajeData: any = {};
 
+  //Estados de edición
   editandoOrigen: boolean = false;
   editandoDestino: boolean = false;
   editandoCoche: boolean = false;
@@ -41,41 +47,45 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   editandoFecha: boolean = false;
   editandoHora: boolean = false;
 
+  // Valores originales para restaurar si se cancela
   valorOriginalOrigen: string = '';
   valorOriginalDestino: string = '';
   valorOriginalCoche: any = null;
   valorOriginalPlazas: string = '';
   valorOriginalFecha: string = '';
   valorOriginalHora: string = '';
+
+  // Controles y selecciones específicas
   cocheSeleccionadoEdicion: any = null;
-
-  copiaViajeData: any = {};
-  isDesktop: boolean = false;
-  mostrarResumenMobile: boolean = false;
-
   esSeleccionOrigenValida: boolean = false;
   esSeleccionDestinoValida: boolean = false;
-
   origenCtrl: ControlLocalidad;
   destinoCtrl: ControlLocalidad;
 
+  // Opciones estáticas y dinámicas
   opcionesPlazas = [
     { valor: '1', descripcion: '1' },
     { valor: '2', descripcion: '2' },
     { valor: '3', descripcion: '3' },
     { valor: '4', descripcion: '4' },
   ];
+  opcionesVehiculos: { valor: string; descripcion: string }[] = [];
+  private mapaVehiculos = new Map<string, any>();
+
+  //Diseño responsive
+
+  isDesktop: boolean = false;
+  mostrarResumenMobile: boolean = false;
 
   hoy: string = this.obtenerFechaHoyLocal();
-
-  private mapaVehiculos = new Map<string, any>();
-  opcionesVehiculos: { valor: string; descripcion: string }[] = [];
 
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     this.checkScreenSize();
   }
-
+  //================
+  // CICLO DE VIDA
+  //================
   constructor(
     private travelService: TravelService,
     private vehiculosServicesService: VehiculosServicesService,
@@ -101,6 +111,9 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  //================
+  // MÉTODOS AUXILIARES Y DE FORMATEO
+  //================
   private obtenerFechaHoyLocal(): string {
     const ahora = new Date();
     const anio = ahora.getFullYear();
@@ -123,10 +136,10 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   getCocheIdActual(): string {
     const coche = this.currentViajeData?.coche;
     if (!coche) return '';
-    if (typeof coche === 'object'){
+    if (typeof coche === 'object') {
       return coche.matricula || `${coche.marca}-${coche.modelo}-${coche.color}`;
     }
-    return coche
+    return coche;
   }
 
   actualizarInformacion() {
@@ -193,6 +206,9 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
     return `${coche.marca || ''} ${coche.modelo || ''} (${coche.color || ''})`.trim();
   }
 
+  //================
+  // GESTIÓN GLOBAL DE EDICIÓN
+  //================
   toggleEditarViaje() {
     const datosUltimos = this.travelService.getViajeData();
     if (datosUltimos) {
@@ -269,6 +285,10 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
     this.mostrarResumenMobile = !this.mostrarResumenMobile;
   }
 
+  //================
+  // BLOQUES DE EDICIÓN INDIVIDUAL
+  //================
+
   activarEdicionOrigen(): void {
     this.valorOriginalOrigen = this.currentViajeData?.origen || '';
     this.origenCtrl.valorTexto = this.currentViajeData?.origen || '';
@@ -315,7 +335,7 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
     this.editandoDestino = false;
   }
 
-activarEdicionCoche(): void {
+  activarEdicionCoche(): void {
     this.valorOriginalCoche = this.currentViajeData?.coche || null;
     this.editandoCoche = true;
 
@@ -324,10 +344,6 @@ activarEdicionCoche(): void {
     } else {
       this.cocheSeleccionadoEdicion = '';
     }
-
-    // --- DEPURACIÓN ---
-    console.log('🔍 Lo que busca el selector (cocheSeleccionadoEdicion):', JSON.stringify(this.cocheSeleccionadoEdicion));
-    console.log('📋 Las opciones disponibles en opcionesVehiculos:', JSON.stringify(this.opcionesVehiculos));
   }
 
   cancelarEdicionCoche(): void {
@@ -346,7 +362,7 @@ activarEdicionCoche(): void {
   }
 
   onCocheCambiado(opcion: any) {
-    const idSeleccionado = typeof opcion === 'object' && opcion !== null ? (opcion.valor || opcion.id || opcion) : opcion
+    const idSeleccionado = typeof opcion === 'object' && opcion !== null ? opcion.valor || opcion.id || opcion : opcion;
     const cocheObjeto = this.mapaVehiculos.get(idSeleccionado) || idSeleccionado;
     this.currentViajeData.coche = cocheObjeto;
     this.travelService.setViajeData({ ...this.currentViajeData });
@@ -380,6 +396,9 @@ activarEdicionCoche(): void {
 
   activarEdicionFecha(): void {
     this.valorOriginalFecha = this.currentViajeData?.fecha_salida || '';
+    if (this.currentViajeData?.fecha_salida) {
+      this.currentViajeData.fecha_salida = this.getInputDateValue();
+    }
     this.editandoFecha = true;
   }
 

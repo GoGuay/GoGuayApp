@@ -1,3 +1,7 @@
+/* ==========================================================================
+   CONTENEDOR GENERAL Y ESTRUCTURA DEL RESUMEN
+   ========================================================================== */
+
 #resumen_viaje {
   margin-top: 2%;
   margin-bottom: 2%;
@@ -7,15 +11,57 @@
   min-height: 308px;
 }
 
+.resumen-container {
+  margin-top: 15px;
+  .btn-toggle-resumen {
+    width: 100%;
+    border-radius: 20px;
+    background-color: #f8f9fa;
+    color: black;
+    border: 1px solid var(--ion-color-primary);
+    i {
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+  }
+}
+
+.white-header {
+  background-color: #e9edd5 !important;
+  color: black !important;
+  --background: #e9edd5;
+  --ion-text-color: black !important;
+}
+
+div[slot="content"] {
+  background-color: #e9edd5 !important;
+}
+
+.list-unstyled {
+  list-style: none;
+  padding: 0;
+  li {
+    margin-bottom: 8px;
+  }
+}
+
+.colours {
+  color: black;
+  height: 68px;
+  min-height: 68px;
+}
+
+/* ==========================================================================
+  ELEMENTOS DE CADA FILA (VALOR FIJO / INPUTS DE EDICIÓN)
+   ========================================================================== */
+
+
 .valor-localidad-fijo {
   display: flex !important;
   align-items: center;
   height: 40px !important;
-
-  /* Recortamos por la izquierda (desplazamiento) y por la derecha (ancho total) */
-  width: calc(100% - 40px) !important; /* Restamos espacio total para que no llegue hasta el extremo */
-  margin-left: 20px !important;        /* Espacio de separación respecto al label de la izquierda */
-
+  width: calc(100% - 40px) !important;
+  margin-left: 20px !important;
   padding: 0 16px !important;
   background-color: rgba(255, 255, 255, 0.55);
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -29,7 +75,6 @@
 .flex-grow-1 app-selector-general {
   display: block;
   width: 100%;
-
   ::ng-deep input,
   ::ng-deep .select-container,
   ::ng-deep .input-wrapper {
@@ -46,62 +91,46 @@
   }
 }
 
-.white-header {
-  background-color: #e9edd5 !important;
-  color: black !important;
-  --background: #e9edd5;
-  --ion-text-color: black !important;
+input,
+select {
+  margin-bottom: 1%;
+  border-radius: 35px;
+  box-shadow: 0 4px 6px rgba(0 0 0 / 28%);
 }
 
-div[slot="content"] {
-  background-color: #e9edd5 !important;
+.selecthour {
+  width: 20%;
+  border-radius: 35px;
 }
 
-.colours {
-  color: black;
-  height: 68px;
-  min-height: 68px;
+.selectDate {
+  width: 30%;
+  border-radius: 35px;
 }
 
-/**
-* CONFIGURACIÓN PARA LA LISTA DE SUGERENCIAS
-*/
-.container {
-  position: relative;
-}
-
-.lista_sugerencias {
-  position: absolute;
-  left: 60px;
-  width: 44%;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
-  z-index: 9999;
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.lista_sugerencias li {
-  padding: 10px;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.lista_sugerencias li:hover {
-  background-color: #f0f0f0;
-}
-
+/* ==========================================================================
+   BOTONES DE ACCIÓN (EDITAR / CANCELAR / GUARDAR)
+   ========================================================================== */
 button {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
+}
+
+button.btn_bg,
+button.btn_bg_cancel,
+.btn-toggle-resumen,
+.action-buttons {
+  border-radius: 50px !important;
+}
+
+.btn_bg_cancel {
+  background-color: #e0b6b6 !important;
+  color: black !important;
 }
 
 .botones_editar {
   display: flex;
   align-items: center;
   gap: 6px;
-
   button,
   .icon-btn {
     width: 32px !important;
@@ -130,24 +159,39 @@ button {
   }
 }
 
-button.btn_bg,
-button.btn_bg_cancel,
-.btn-toggle-resumen,
-.action-buttons {
-  border-radius: 50px !important;
+/* ==========================================================================
+COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
+   ========================================================================== */
+.lista_sugerencias {
+  position: absolute;
+  left: 60px;
+  width: 44%;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
+  z-index: 9999;
+  max-height: 200px;
+  overflow-y: auto;
+
+  li {
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+  }
 }
 
-input,
-select {
-  margin-bottom: 1%;
-  border-radius: 35px;
-  box-shadow: 0 4px 6px rgba(0 0 0 / 28%);
-}
 
-.btn_bg_cancel {
-  background-color: #e0b6b6 !important;
-  color: black !important;
-}
+
+
+
+
+
+
 
 .input-viaje {
   display: block;
@@ -167,46 +211,15 @@ select {
   width: 50%;
 }
 
-.selecthour {
-  width: 20%;
-  border-radius: 35px;
-}
 
-.selectDate {
-  width: 30%;
-  border-radius: 35px;
-}
 
 .selectPlaces {
   width: 20%;
 }
 
-.resumen-container {
-  margin-top: 15px;
 
-  .btn-toggle-resumen {
-    width: 100%;
-    border-radius: 20px;
-    background-color: #f8f9fa;
-    color: black;
-    border: 1px solid var(--ion-color-primary);
 
-    i {
-      margin-right: 8px;
-      vertical-align: middle;
-    }
-  }
 
-}
-
-.list-unstyled {
-  list-style: none;
-  padding: 0;
-
-  li {
-    margin-bottom: 8px;
-  }
-}
 
 .custom-dropdown {
   margin-left: 0 !important;
