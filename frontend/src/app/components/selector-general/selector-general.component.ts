@@ -208,12 +208,14 @@ export class SelectorGeneralComponent implements ControlValueAccessor, OnChanges
       } else if (this.sugerencias.length > 0) {
         this.indiceActivo = (this.indiceActivo + 1) % this.sugerencias.length;
         this.asegurarVisibilidadScroll();
+        this.cdr.detectChanges();
       }
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       if (this.sugerencias.length > 0) {
         this.indiceActivo = (this.indiceActivo - 1 + this.sugerencias.length) % this.sugerencias.length;
         this.asegurarVisibilidadScroll();
+        this.cdr.detectChanges();
       }
     } else if (event.key === 'Enter') {
       event.preventDefault();
@@ -284,7 +286,7 @@ export class SelectorGeneralComponent implements ControlValueAccessor, OnChanges
       if (elementoActivo) {
         elementoActivo.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
-    });
+    },10);
   }
 
   obtenerTextoOpcion(opcion: any): string {

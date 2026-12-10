@@ -73,11 +73,12 @@
     >
       @for (opcion of sugerencias; track opcion; let i = $index) {
         <li
-          [id]="'opcion-' + idUnico + '-' + i"
-          class=""
+          [id]="'sugerencia-' + idUnico + '-' + i"
+          class="list-group-item"
           (mousedown)="$event.preventDefault(); seleccionarOpcion(opcion)"
           [class.active]="i === indiceActivo"
           role="option"
+          [attr.aria-selected]="i === indiceActivo"
           tabindex="-1"
         >
           {{ obtenerTextoOpcion(opcion) }}

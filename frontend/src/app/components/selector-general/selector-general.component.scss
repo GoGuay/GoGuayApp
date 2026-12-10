@@ -10,6 +10,7 @@ input {
 }
 
 .lista_sugerencias {
+  font-size: auto;
   position: absolute !important;
   top: calc(100% + 4px) !important;
   left: 0 !important;
@@ -20,7 +21,7 @@ input {
   overflow-y: auto;
   overflow-x: hidden;
   margin: 0 !important;
-  padding: 6px !important;
+  padding: 8px !important;
   background-color: #ffffff;
   border: 1px solid #e0e0e0;
   border-radius: 20px !important;
@@ -33,31 +34,20 @@ input {
     border: none !important;
     border-radius: 12px !important;
     margin-bottom: 4px;
-    padding: 10px 14px;
+    padding: 8px 10px;
+    line-height: 1.4;
     background-color: transparent;
     transition: background-color 0.2s ease;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+    white-space: normal !important;
+    word-wrap: break-word;
+    text-align: left;
 
     &:hover,
-    &.active {
+    &.active,
+    &:focus {
       background-color: #f0d7b4 !important;
       color: black !important;
-    }
-
-    &::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-      margin: 8px 0;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background-color: rgba(0, 0, 0, 0.15);
-      border-radius: 10px;
+      outline: none !important;
     }
   }
 }

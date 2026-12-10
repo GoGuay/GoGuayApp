@@ -148,6 +148,7 @@
           [modoSeleccion]="true"
           [vehiculos]="$safeNavigationMigration(userData?.usuario?.vehiculos)"
           [(cocheSeleccionado)]="cocheSeleccionado"
+          (cocheSeleccionadoChange)="seleccionarCoche($event)"
           [(mostrarSelectorVehiculo)]="mostrarSelectorVehiculo"
           (irARegistrarVehiculo)="botonAnadirVehiculo()"
         ></app-tabla-vehiculos>

@@ -15,7 +15,7 @@
     "NO_RESPONDE": "Prefiero no responder"
   },
   "SELECTOR_ORIENTACION": {
-    "LABEL": "¿Orientación sexual?",
+    "LABEL": "Orientación sexual",
     "INFO": "Es la atracción emocional, romántica y/o sexual que se siente hacia otras personas.",
     "AYUDA": "Se muestran las opciones para elegir tu orientación",
     "SELECCIONA": "Selecciona tu orientación",
@@ -78,11 +78,9 @@
     "MIPERFIL": {
       "ANADIR_FOTO_PERFIL_MATTOOLTIP": "Añadir o cambiar la foto de perfil",
       "ANADIR_FOTO_PERFIL_ARIALABEL": "Añadir o cambiar la foto de perfil",
-
       "ELIMINAR_FOTO_PERFIL_MATTOOLTIP": "Eliminar la foto de perfil",
       "ELIMINAR_FOTO_PERFIL_ARIALABEL": "Eliminar la foto de perfil",
       "ASI_ME_VEN_LOS_DEMAS": "Así me ven los demás",
-
       "GUARDAR": "Guardar"
     },
     "TABLAVEHICULOS": {
@@ -113,10 +111,13 @@
     "TITULO": "Mi perfil",
     "DESCRIPCION": "En esta sección podrás consultar y modificar tu información personal, así como añadir tus vehículos y preferencias en el viaje",
     "BTN_GUARDAR_HELP": "Guarda cualquier modificación realizada en tu perfil",
+    "MODAL_ELIMINAR_FOTO": {
+      "TITULO": "¡ATENCIÓN: Vas a eliminar tu foto de perfil!",
+      "MENSAJE": "¿Estás seguro que deseas eliminar tu foto de perfil?"
+    },
     "INFO_PERSONAL": {
       "TITULO": "Información personal",
       "ALT_IMG_PERFIL": "Aquí se muestra tu imagen de perfil",
-
       "LABEL_NOMBRE": "Nombre",
       "NOMBRE_OBLIGATORIO": "El nombre es un dato obligatorio",
       "LABEL_APELLIDOS": "Apellidos",
@@ -514,7 +515,11 @@
     },
     "CAMBIOS_GUARDADOS": {
       "TITULO": "Datos guardados",
-      "SUBTITULO": "Se han guardado correctamente los datos"
+      "SUBTITULO": "Se han guardado correctamente los datos.",
+      "IMAGEN_PERFIL": "La imagen de perfil se ha actualizado correctamente.",
+      "IMAGEN_PERFIL_ELIMINADA": "La foto de perfil se ha eliminado correctamente.",
+      "ERROR": "Error:",
+      "ERROR_ELIMINAR_FOTO_PERFIL": "No se pudo eliminar la imagen del perfil."
     },
     "OPCION_NOTIFICACION": {
       "TITULO": "Notificaciones",

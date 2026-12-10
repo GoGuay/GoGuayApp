@@ -1,73 +1,49 @@
-/* === Fila de foto y botones === */
+/* == CONTENEDOR GENERAL Y TITULOS == */
+.container-fluid {
+
+  input,
+  select,
+  .bio {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
+  }
+}
+
+.line {
+  border-right: none !important;
+  border-bottom: none;
+}
+
+
+/* == SECCIÓN FOTO DE PERFIL Y BOTONES SUPERIORES == */
 .fila-foto {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 2rem;
   width: 100%;
-  flex-wrap: nowrap;
   text-align: center;
   position: relative;
   margin: 0 auto;
-}
 
-.position-relative {
-  position: relative;
-}
-
-.modal_eliminar {
-  width: 200px;
-}
-
-.lista_sugerencias {
-  max-height: 220px;
-  overflow-y: auto;
-  margin-top: 2px;
-
-  .list-group-item {
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-
-    &:hover,
-    &.active {
-      background-color: #F0D7B4 !important;
-      color: black !important;
-    }
+  >.col-auto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 }
 
-::ng-deep app-selector-general input,
-::ng-deep app-selector-general select {
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
-}
-
-#input-pronombre {
-  &::placeholder {
-    font-size: 0.99rem;
-    opacity: 0.7;
-  }
-}
-
-.flecha_selector {
-  right: 15px;
-  top: 67%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-
-
-
-.fila-foto>.col-auto {
+.boton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
 }
 
-/* Tamaño del contenedor de imagen */
 .img_container {
   width: 120px;
   height: 120px;
@@ -80,12 +56,6 @@
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
 }
 
-.line {
-  border-right: none !important;
-  border-bottom: none;
-}
-
-/* Imagen redonda */
 .img_profile {
   width: 100%;
   height: 100%;
@@ -94,28 +64,14 @@
   border: 2px solid #ccc;
 }
 
-/* Botones circulares */
-.boton {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
-}
-
-/* Botón de eliminar */
 .btn_delete {
   background-color: #e0b6b6 !important;
+
+  &:hover {
+    background-color: #f0d7b4 !important;
+  }
 }
 
-.btn_delete:hover {
-  background-color: #f0d7b4 !important;
-}
-
-/* Botón "Así me ven los demás" */
 .ver-perfil-btn {
   width: auto;
   min-width: 250px;
@@ -127,34 +83,36 @@
   padding: 8px 16px;
   transition: background-color 0.3s;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
+
+  &:hover {
+    background-color: #e0a667;
+  }
 }
-
-.ver-perfil-btn:hover {
-  background-color: #e0a667;
-}
-
-
-
 
 .btn_bg {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
 }
 
 
-
-
-.container-fluid input,
-.container-fluid select,
-.bio {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
-}
-
+/* == FILA DE DATOS PERSONALES (NOMBRE Y APELLIDOS) == */
 .fila-datos {
   display: flex;
   flex-wrap: nowrap;
   gap: 10px;
   width: 100%;
+
+  .col-nombre-apellidos ion-col,
+  .col-pronombre ion-col {
+    flex: 1;
+    min-width: 0;
+  }
 }
+
+.col-orientacion label,
+.col-orientacion .label-selector {
+  white-space: nowrap !important;
+}
+
 
 .col_nombre_apellidos {
   display: flex;
@@ -163,18 +121,45 @@
   justify-content: center;
 }
 
+
+/* == FILA DE SELECTORES (PRONOMBRE, GÉNERO, ORIENTACIÓN) == */
+.fila-selectores {
+  display: flex;
+  flex-direction: row;        /* Por defecto en horizontal */
+  flex-wrap: nowrap;          /* Evita que bajen por defecto */
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+
+  .col-pronombre,
+  .col-genero,
+  .col-orientacion {
+    flex: 1 !important;
+    min-width: 0;
+    text-align: center;
+  }
+}
+
+/* Forzamos que la etiqueta no rompa el texto en tablets y PC */
+.col-orientacion {
+  label,
+  span,
+  .label-selector {
+    font-size: 0.85rem !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* == FECHA DE NACIMIENTO, EDAD Y SOBRE TÍ (BIOGRAFÍA) == */
 .col_fecha_edad {
   display: flex;
   flex: 0 0 100%;
   max-width: 500px;
-  /* Limita el ancho para que no se expanda demasiado de forma extraña */
   gap: 20px;
   justify-content: center;
   align-items: center;
   margin: 0 auto;
-  /* Centra la columna entera en el contenedor padre */
 
-  /* Asegura que los bloques individuales de cada input tengan un ancho equilibrado y centrado */
   .mb-3:not(.cajon_edad) {
     flex: 1.5;
     display: flex;
@@ -197,41 +182,27 @@
     input {
       width: 100%;
       max-width: 80px;
-      /* <--- Aquí defines el ancho reducido exclusivo para la edad */
       text-align: center;
     }
   }
 }
 
 
-
-
-
-
-
-.fila-datos .col-nombre-apellidos ion-col,
-.fila-datos .col-pronombre ion-col {
-  flex: 1;
-  min-width: 0;
+.modal_eliminar {
+  width: 200px;
 }
 
-.contenedor_tabla {
-  width: 400px;
-}
-
+/* == MEDIA QUERIES (RESPONSIVE) == */
 /* Estilos específicos para móviles */
 @media (max-width: 576px) {
 
   .fila-foto {
     gap: 1rem;
-
     justify-content: center;
     align-items: center;
     flex-wrap: nowrap;
-
   }
 
-  /* === Fila de foto y botones === */
   .img_container {
     width: 80px;
     height: 80px;
@@ -258,7 +229,6 @@
     height: 32px;
   }
 
-  /* Botón "Así me ven los demás" */
   .ver-perfil-btn {
     width: 210px;
     font-weight: 100;
@@ -271,65 +241,16 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
   }
 
-
-
-  /* Contenedor de los selectores */
-  .fila-selectores {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
-  .fila-selectores .col-pronombre,
-  .fila-selectores .col-genero {
-    flex: 0 0 50%;
-    max-width: 100%;
-  }
-
-  .col-orientacion {
-    flex: 0 0 70%;
-    max-width: 70%;
-    margin: 10px auto 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .col-orientacion label {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    text-align: center;
-  }
-
-
-  .fila-selectores select {
-    width: 100% !important;
-    font-size: 0.8rem !important;
-  }
-
   .line {
     border-right: none !important;
     border-bottom: none !important;
     padding-bottom: 0 !important;
     margin-bottom: 0 !important;
   }
-
-  .input_edad {
-    width: 60px;
-  }
-
-
-  .custom-responsive-modal {
-    width: 800px;
-    max-width: 800px;
-  }
-
 }
 
 @media (max-width: 992px) {
+
   .line {
     border-right: 2px dashed rgba(224, 166, 103, 0.4) !important;
   }
@@ -344,24 +265,103 @@
 
 /* móviles (pantallas menores a 768px) */
 @media (max-width: 767px) {
+  .col-orientacion {
+    margin: 0 !important;
+  }
+
+
+
+  .fila-selectores select,
+  .fila-selectores app-selector-general {
+    width: 100% !important;
+  }
 
   ::ng-deep .custom-responsive-modal .mat-mdc-dialog-container,
   ::ng-deep .custom-responsive-modal .mat-dialog-container {
-
     max-width: 92vw !important;
-    /* Ocupa casi todo el ancho de la pantalla del móvil */
     width: 92vw !important;
     margin: 0 auto !important;
   }
 }
 
 /* pantallas medianas y grandes (tablets y PC) */
+@media (max-width: 768px) {
+  .fila-selectores {
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    .col-pronombre,
+    .col-genero,
+    .col-orientacion {
+      flex: 0 0 100% !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+  }
+
+  .col-orientacion {
+    margin: 0 !important;
+
+  }
+
+  .fila-selectores select,
+  .fila-selectores app-selector-general {
+    width: 100% !important;
+  }
+
+
+  ::ng-deep .custom-responsive-modal .mat-mdc-dialog-container,
+  ::ng-deep .custom-responsive-modal .mat-dialog-container {
+    max-width: 92vw !important;
+    width: 92vw !important;
+    margin: 0 auto !important;
+  }
+}
+
 @media (min-width: 768px) {
+  .col-orientacion {
+    label,
+    span,
+    .label-selector {
+      font-size: 0.85rem !important;
+      white-space: nowrap !important;
+    }
+  }
+
+  .fila-selectores {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 15px;
+
+    .col-pronombre,
+    .col-genero,
+    .col-orientacion {
+      flex: 1 !important;
+      width: auto !important;
+    }
+  }
 
   ::ng-deep .custom-responsive-modal .mat-mdc-dialog-container,
   ::ng-deep .custom-responsive-modal .mat-dialog-container {
     max-width: 500px !important;
-    /* Ancho fijo máximo en ordenadores */
     width: 100% !important;
   }
 }
+
+@media (min-width: 576px) {
+  .container-fluid {
+    max-width: 100% !important;
+    width: 95% !important;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .col-orientacion{
+    font-size: 0.96rem;
+  }
+}
+

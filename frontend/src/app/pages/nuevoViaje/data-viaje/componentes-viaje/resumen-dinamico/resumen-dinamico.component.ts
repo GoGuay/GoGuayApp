@@ -122,7 +122,10 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   getCocheIdActual(): string {
     const coche = this.currentViajeData?.coche;
     if (!coche) return '';
-    return coche.matricula || `${coche.marca}-${coche.modelo}-${coche.color}`;
+    if (typeof coche === 'object'){
+      return coche.matricula ||coche.id || `${coche.marca}-${coche.modelo}-${coche.color}`
+    }
+    return coche
   }
 
   actualizarInformacion() {
@@ -332,7 +335,7 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   }
 
   onCocheCambiado(opcion: any) {
-    const idSeleccionado = typeof opcion === 'object' && opcion !== null ? opcion.valor || opcion : opcion;
+    const idSeleccionado = typeof opcion === 'object' && opcion !== null ? (opcion.valor || opcion.id || opcion) : opcion
     const cocheObjeto = this.mapaVehiculos.get(idSeleccionado) || idSeleccionado;
     this.currentViajeData.coche = cocheObjeto;
     this.travelService.setViajeData({ ...this.currentViajeData });

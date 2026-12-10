@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, ViewChild, ChangeDetectionStrateg
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import {  NavController, IonContent, IonRow, IonCol } from '@ionic/angular/standalone';
+import { NavController, IonContent, IonRow, IonCol } from '@ionic/angular/standalone';
 import { MatDivider } from '@angular/material/divider';
 import { Usuario } from '../../../models/user/usuario.model';
 import { NavbarComponent } from '../../../shared/navbar/navbar.component';
@@ -28,7 +28,10 @@ import { SelectorGeneralComponent } from '../../../components/selector-general/s
   templateUrl: './mi-perfil.page.html',
   styleUrls: ['./mi-perfil.page.scss'],
   standalone: true,
-  imports: [IonCol, IonRow, IonContent,
+  imports: [
+    IonCol,
+    IonRow,
+    IonContent,
     CommonModule,
     FormsModule,
     TranslateModule,
@@ -47,49 +50,45 @@ import { SelectorGeneralComponent } from '../../../components/selector-general/s
 })
 export class MiPerfilPage implements OnInit {
   @ViewChild('popover') popover!: HTMLIonPopoverElement;
+
+  // =======================
+  // PROPIEDADES Y ESTADOS DEL COMPONENTE
+  // =======================
   userLoggedIn: boolean = false;
   userData: any = {} as Usuario;
-  fechaNacimiento: string = '';
-  editandoVehiculo: boolean = false;
-  datosActualizados: any = {};
   mostrarSelectorVehiculo: boolean = false;
-  isMobileWeb: boolean = false;
-  isDesktop: boolean = true;
   botonHabilitado: boolean = false;
-  vehiculos_usuario: any[] = [];
+  cargando = false;
+  perfilSinFoto: boolean = false;
+  spinnerActivo: boolean = false;
+  vengoDeViaje: boolean = false;
+  edad: number = 0;
+  lang: string = 'es';
+  imagenPerfilUsuario: string | null = null;
+  texto_spinner: string = 'MIPERFIL.INFO_PERSONAL.SPINNER_TRADUCIENDO';
+
+  //Datos editables del formulario
   nombreEditado: string = '';
   apellidosEditados: string = '';
   pronombreEditado: string = '';
   generoEditado: string = '';
   orientacionEditada: string = '';
   fechaNacimientoEditada: string = '';
+  fechaNacimiento: string = '';
   bioEditada: string = '';
-  texto_spinner: string = 'Traduciendo...';
-  preferenciasSeleccionadas: string[] = [];
   comunComerciales: boolean = false;
   emailEditado: string = '';
   telefonoEditado: string = '';
-  isOpen = false;
-  edad: number = 0;
-  marcaSeleccionada: string = '';
-  modeloSeleccionado: string = '';
-  colorSeleccionado: string = '';
-  lang: string = 'es';
-  imagenPerfilSrc: string = '../../../assets/user/logOn.gif';
-  imagenPerfilUsuario: string | null = null;
-  cargando = false;
-  perfilSinFoto: boolean = false;
-  variableEjemplo: boolean = false;
-  spinnerActivo: boolean = false;
 
-  vengoDeViaje: boolean = false;
-
-  modificandoMarca: boolean = false;
-
+  //Datos de vehículos y modelos
   listadoCoches = CARS;
   listadoColores: string[] = COLORES;
   modelosFiltrados: string[] = [];
+  modeloSeleccionado: string = '';
+  editandoVehiculo: boolean = false;
+  vehiculos_usuario: any[] = [];
 
+  // Control de orientación
   orientacionCtrl = {
     idUnico: 'orientacion',
     valorTexto: '',
@@ -97,6 +96,10 @@ export class MiPerfilPage implements OnInit {
     indiceActivo: -1,
     sugerencias: [] as any[],
   };
+
+  // Listas de selección y preferencias
+  preferenciasSeleccionadas: string[] = [];
+  interesesOcioSeleccionados: string[] = [];
 
   listaPronombresOriginales = [
     { valor: 'el_he_him', descripcion: 'MIPERFIL.INFO_PERSONAL.PRONOMBRE.OPC_EL' },
@@ -130,8 +133,9 @@ export class MiPerfilPage implements OnInit {
     { valor: 'Prefiero no responder', descripcion: 'SELECTOR_ORIENTACION.NO_RESPONDE' },
   ];
 
-  interesesOcioSeleccionados: string[] = [];
-
+  // =======================
+  // CONSTRUCTOR Y CICLO DE VIDA
+  // =======================
   constructor(
     public funcionesComunes: FuncionesComunes,
     private languageService: LanguageService,
@@ -144,11 +148,11 @@ export class MiPerfilPage implements OnInit {
     public translate: TranslateService,
     private navCtrl: NavController,
     private dialog: MatDialog,
-    private route: ActivatedRoute,
-    private router: Router
+    private route: ActivatedRoute
   ) {
     this.lang = this.languageService.getLanguage() || 'es';
     this.loadUserData();
+
     const usr = this.userData?.usuario || (this.userData?.id ? this.userData : null);
     if (!usr) {
       console.warn('MiPerfil - No se encontró un usuario válido en el storage, redirigiendo al login.');
@@ -168,23 +172,12 @@ export class MiPerfilPage implements OnInit {
   }
 
   ngOnInit() {
-    /**
-     * usuario$ -->es un BehaviorSubject declarado en UserServicesService (usuario$ emite el último valor almacenado)
-     * .subscribe((usuario) => { ... }) --> se suscribe a los cambios del observable, es decir, cada vez que usuario$ emite un valor se ejecuta la función que hay dentro del subscribe
-     * if (usuario) --> verifica que el usuario no sea null o undefined
-     * this.userData.usuario = usuario --> actualiza la variable local userData.usuario con los datos más recientes del observable (tendrá siempre info actualizada)
-     * this.nombreEditado = usuario.nombre ... --> copia los datos del usuario a variables locales para usar en los formulario de edición.
-     * this.actualizarFotoPerfil(usuario); --> llama a la función que asigna la imagen correcta a la variable imagenPerfilUsuario
-     * this.userLoggedIn = !!usuario.email; --> Determina si hay un usuario logueado (true o false)
-     * this.cdr.detectChanges() --> Fuerza a Angular a actualizar la vista inmediatamente.
-     */
     this.userService.usuario$.subscribe((usuario) => {
       if (usuario) {
         this.userData.usuario = usuario;
 
         this.nombreEditado = usuario.nombre;
         this.apellidosEditados = usuario.apellidos || '';
-
         this.pronombreEditado = usuario.pronombre || '';
         this.generoEditado = usuario.genero || '';
         this.orientacionEditada = usuario.orientacion || '';
@@ -220,15 +213,18 @@ export class MiPerfilPage implements OnInit {
         this.translate.onLangChange.subscribe((idiomaCambiado) => {
           this.lang = idiomaCambiado.lang;
           console.log('El idioma ha cambiado a:', this.lang);
-          this.detectarIdioma_traducirTexto(this.bioEditada);
+          const textoLimpio = this.bioEditada ? this.bioEditada.trim() : '';
+          if (textoLimpio !== '') {
+            this.detectarIdioma_traducirTexto(textoLimpio);
+          } else {
+            this.spinnerActivo = false;
+          }
 
           const prefsUsuario = usuario.preferencias as any;
           if (prefsUsuario && typeof prefsUsuario === 'object' && !Array.isArray(prefsUsuario)) {
-            // Si ya usa la nueva estructura por bloques
             this.preferenciasSeleccionadas = prefsUsuario.convivencia_viaje || [];
             this.interesesOcioSeleccionados = prefsUsuario.intereses_ocio || [];
           } else {
-            // Si viene del formato plano antiguo
             this.preferenciasSeleccionadas = Array.isArray(prefsUsuario) ? prefsUsuario : [];
             this.interesesOcioSeleccionados = [];
           }
@@ -241,7 +237,7 @@ export class MiPerfilPage implements OnInit {
       }
     });
 
-    //Asegurar que cada vehículo tiene una propiedad que sea "editandoVehiculo"
+    // cada vehículo tiene una propiedad que sea "editandoVehiculo"
     this.funcionesComunes.vehiculos_usuario.forEach((vehiculo) => {
       vehiculo.editandoVehiculo = false;
     });
@@ -251,41 +247,18 @@ export class MiPerfilPage implements OnInit {
     this.funcionesComunes.getBaseUrl();
   }
 
-  /**
-   * Función que detecta el idioma de un texto y lo traduce al idioma contrario (depende del que tenga la aplicación: es <--> en)   *
-   * @param textoATraducir: es el texto a traducir
-   * this.googleService.... --> llama primero a la función para detectar el idioma del texto ('detectarIdiomaTexto'), con el subscribe se queda pendiente
-   * de los cambios que pueda haber para obtener un resultado.
-   * if --> si el idioma de la app es diferente al atributo idioma del resultado (que será 'es' o 'en') entonces llama a la función para traducir el texto.
-   * La función traducirIdiomaTexto necesita 3 parametros de entrada:
-   *    - textoATraducir --> lo coge del parametro de entrada de la función.
-   *    -this.lang --> el idioma en el que está la app actualmente.
-   *    -resultado.idioma --> el resultado de detectarIdiomaTexto, que nos devuelve 'es' o 'en'.
-   * Con el subscribe está pendiente de nuevo a los cambios, y recibo del backend un objeto que se llama resultadoTraducción, que tiene un atributo
-   * que se llama texto_traducido que contiene la traducción del texto como tal y es lo que le paso a this.bioEditada.
-   */
-  detectarIdioma_traducirTexto(textoATraducir: string) {
-    this.spinnerActivo = true;
-    this.texto_spinner = 'MIPERFIL.INFO_PERSONAL.SPINNER_TRADUCIENDO';
-    this.googleService.detectarIdiomaTexto(textoATraducir).subscribe((resultado: any) => {
-      if (this.lang !== resultado.idioma) {
-        this.googleService.traducirIdiomaTexto(textoATraducir, this.lang, resultado.idioma).subscribe((resultadoTraduccion: any) => {
-          console.log('resultadoTraduccion: ', resultadoTraduccion);
-          this.bioEditada = resultadoTraduccion.texto_traducido;
-          this.spinnerActivo = false;
-        });
-      }
-    });
+  // =======================
+  // GESTIÓN DE DATOS Y CAMBIOS DE USUARIO
+  // =======================
+
+  loadUserData(): void {
+    this.userData = JSON.parse(localStorage.getItem('userData') || '{}');
   }
 
   obtenerUsuarioPorID(id_usuario: number) {
     this.userService.obtenerUsuarioPorID(id_usuario).subscribe((resultadoUsuario) => {
       this.userData.usuario = resultadoUsuario;
     });
-  }
-
-  loadUserData(): void {
-    this.userData = JSON.parse(localStorage.getItem('userData') || '{}');
   }
 
   // Función para verificar si ha habido cambios
@@ -328,86 +301,21 @@ export class MiPerfilPage implements OnInit {
       preferenciasChanged;
   }
 
-  // Llamar a esta función cuando haya un cambio en los inputs o checkboxes
   onInputChange() {
     this.checkForChanges();
   }
 
-  //Para detectar cambios en los checkbox de preferencias
-  onCheckboxChange(clave: string, event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (!input) return;
-
-    const prefs = [...this.preferenciasSeleccionadas];
-
-    if (input.checked) {
-      if (!prefs.includes(clave)) {
-        prefs.push(clave);
-      }
-    } else {
-      const index = prefs.indexOf(clave);
-      if (index !== -1) {
-        prefs.splice(index, 1);
-      }
+  onBioChange() {
+    this.onInputChange();
+    const textoLimpio = this.bioEditada ? this.bioEditada.trim() : '';
+    if (textoLimpio === '') {
+      return;
     }
-
-    this.preferenciasSeleccionadas = prefs;
-    this.checkForChanges();
-    this.cdr.detectChanges();
-  }
-
-  private formatearFechaInput(fechaStr: string | undefined): string {
-    if (!fechaStr) return '';
-    if (/^\d{4}-\d{2}-\d{2}$/.test(fechaStr)) {
-      return fechaStr;
-    }
-
-    if (fechaStr.includes('T') && !fechaStr.includes(',')) {
-      return fechaStr.split('T')[0];
-    }
-    const fecha = new Date(fechaStr);
-    if (!isNaN(fecha.getTime())) {
-      const year = fecha.getFullYear();
-      const month = String(fecha.getMonth() + 1).padStart(2, '0');
-      const day = String(fecha.getDate()).padStart(2, '0');
-
-      return `${year}-${month}-${day}`;
-    }
-    return '';
-  }
-
-  /**
-   * Función para actualizar la edad según la fecha de nacimiento
-   */
-  actualizarEdad() {
-    this.edad = this.funcionesUsuario.calcularEdad(this.fechaNacimientoEditada);
-  }
-
-  onOcioCheckboxChange(clave: string, event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (!input) return;
-
-    const intereses = [...this.interesesOcioSeleccionados];
-
-    if (input.checked) {
-      if (!intereses.includes(clave)) {
-        intereses.push(clave);
-      }
-    } else {
-      const index = intereses.indexOf(clave);
-      if (index !== -1) {
-        intereses.splice(index, 1);
-      }
-    }
-
-    this.interesesOcioSeleccionados = intereses;
-    this.checkForChanges();
-    this.cdr.detectChanges();
+    this.detectarIdioma_traducirTexto(textoLimpio);
   }
 
   /**
    *  Editar los datos del usuario, excepto correo y teléfono
-   * @returns
    */
   editarDatos() {
     console.log('userData:', this.userData);
@@ -463,6 +371,195 @@ export class MiPerfilPage implements OnInit {
     );
   }
 
+  // =======================
+  // TRADUCCIÓN Y GOOGLE SERVICES
+  // =======================
+
+  detectarIdioma_traducirTexto(textoATraducir: string) {
+    this.spinnerActivo = true;
+    this.texto_spinner = 'MIPERFIL.INFO_PERSONAL.SPINNER_TRADUCIENDO';
+    this.googleService.detectarIdiomaTexto(textoATraducir).subscribe((resultado: any) => {
+      if (this.lang !== resultado.idioma) {
+        this.googleService.traducirIdiomaTexto(textoATraducir, this.lang, resultado.idioma).subscribe((resultadoTraduccion: any) => {
+          console.log('resultadoTraduccion: ', resultadoTraduccion);
+          this.bioEditada = resultadoTraduccion.texto_traducido;
+          this.spinnerActivo = false;
+        });
+      }
+    });
+  }
+
+  // =======================
+  // GESTIÓN DE LA IMAGEN DEL PERFIL
+  // =======================
+
+  subirFotoPerfil(event: Event) {
+    const input = event.target as HTMLInputElement;
+
+    this.cargando = true;
+    if (input.files && input.files[0]) {
+      const formData = new FormData();
+      formData.append('imagenPerfil', input.files[0]);
+
+      const usuarioId = this.userData.usuario.id;
+
+      this.userService.actualizarImagenPerfil(usuarioId, formData).subscribe({
+        next: (response) => {
+          this.cargando = false;
+          this.perfilSinFoto = false;
+          if (response && response.url) {
+            this.imagenPerfilUsuario = response.url;
+            this.translate
+              .get(['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO', 'AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL'])
+              .subscribe((translations) => {
+                this.messageService.add({
+                  severity: 'success',
+                  summary: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO'],
+                  detail: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL'],
+                  life: 2000,
+                });
+              });
+          }
+          this.obtenerUsuarioPorID(usuarioId);
+        },
+        error: (error) => {
+          console.error('Error al actualizar la imagen del perfil:', error);
+        },
+      });
+    }
+  }
+
+  eliminarFotoPerfil(): void {
+    if (!this.userData?.usuario?.id) return;
+
+    this.cargando = true;
+
+    this.userService.eliminarFotoPerfil(this.userData.usuario.id).subscribe({
+      next: () => {
+        this.cargando = false;
+        this.perfilSinFoto = true;
+
+        this.translate
+          .get(['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO', 'AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL_ELIMINADA'])
+          .subscribe((translations) => {
+            this.messageService.add({
+              severity: 'success',
+              summary: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO'],
+              detail: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL_ELIMINADA'],
+              life: 2000,
+            });
+          });
+      },
+      error: (err) => {
+        this.cargando = false;
+        console.error('Error al eliminar la foto de perfil:', err);
+        this.translate
+          .get(['AJUSTESAPP.CAMBIOS_GUARDADOS.TITULO', 'AJUSTESAPP.CAMBIOS_GUARDADOS.IMAGEN_PERFIL_ELIMINADA'])
+          .subscribe((translations) => {
+            this.messageService.add({
+              severity: 'error',
+              summary: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.ERROR'],
+              detail: translations['AJUSTESAPP.CAMBIOS_GUARDADOS.ERROR_ELIMINAR_FOTO_PERFIL'],
+              life: 2000,
+            });
+          });
+      },
+    });
+  }
+
+  private actualizarFotoPerfil(usuario: Usuario['usuario'] | null) {
+    console.log('usuario: ', usuario);
+
+    this.imagenPerfilUsuario = usuario?.fotoPerfil ? usuario.fotoPerfil : '../../../assets/user/logOn.gif';
+  }
+
+  modalEliminarFotoPerfil(usuario: any) {
+    const titulo: string = this.translate.instant('MIPERFIL.MODAL_ELIMINAR_FOTO.TITULO');
+    const mensaje: string = this.translate.instant('MIPERFIL.MODAL_ELIMINAR_FOTO.MENSAJE');
+
+    const dialogRef = this.dialog.open(HelpModalComponent, {
+      data: { title: titulo, message: mensaje, showAcceptButton: true },
+      disableClose: true,
+    });
+
+    dialogRef.afterClosed().subscribe((confirmar) => {
+      if (confirmar) {
+        this.eliminarFotoPerfil();
+      }
+    });
+  }
+
+  // =======================
+  // GESTIÓN DE PREFERENCIAS Y UTILIDADES
+  // =======================
+  onCheckboxChange(clave: string, event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input) return;
+
+    const prefs = [...this.preferenciasSeleccionadas];
+
+    if (input.checked) {
+      if (!prefs.includes(clave)) {
+        prefs.push(clave);
+      }
+    } else {
+      const index = prefs.indexOf(clave);
+      if (index !== -1) {
+        prefs.splice(index, 1);
+      }
+    }
+
+    this.preferenciasSeleccionadas = prefs;
+    this.checkForChanges();
+    this.cdr.detectChanges();
+  }
+
+  onOcioCheckboxChange(clave: string, event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input) return;
+
+    const intereses = [...this.interesesOcioSeleccionados];
+
+    if (input.checked) {
+      if (!intereses.includes(clave)) {
+        intereses.push(clave);
+      }
+    } else {
+      const index = intereses.indexOf(clave);
+      if (index !== -1) {
+        intereses.splice(index, 1);
+      }
+    }
+
+    this.interesesOcioSeleccionados = intereses;
+    this.checkForChanges();
+    this.cdr.detectChanges();
+  }
+
+  actualizarEdad() {
+    this.edad = this.funcionesUsuario.calcularEdad(this.fechaNacimientoEditada);
+  }
+
+  private formatearFechaInput(fechaStr: string | undefined): string {
+    if (!fechaStr) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fechaStr)) {
+      return fechaStr;
+    }
+
+    if (fechaStr.includes('T') && !fechaStr.includes(',')) {
+      return fechaStr.split('T')[0];
+    }
+    const fecha = new Date(fechaStr);
+    if (!isNaN(fecha.getTime())) {
+      const year = fecha.getFullYear();
+      const month = String(fecha.getMonth() + 1).padStart(2, '0');
+      const day = String(fecha.getDate()).padStart(2, '0');
+
+      return `${year}-${month}-${day}`;
+    }
+    return '';
+  }
+
   /**
    * Actualiza y modifica las preferencias de viaje del usuario
    * @param event
@@ -484,122 +581,35 @@ export class MiPerfilPage implements OnInit {
     console.log('Preferencias actualizadas:', this.preferenciasSeleccionadas);
   }
 
-  /**
-   *
-   * @param event --> tipo Event es propio de HTML (la foto subida, un archivo, etc.)
-   * input recibe lo que viene de la propiedad target del event que será de un tipo Input de HTML (as HTMLInputElement)
-   * this.cargando = true --> activa el spinner para hacer mientras por debajo todo lo que viene después (llamada al servicio)
-   * Si la propiedad files del event.target tiene contenido y en la posición [0] tiene contenido, entonces:
-   * crea un objeto con el new FormData, y con el .append le añadimos 'imagenPerfil' (que tiene que coincidir con lo que espera el backend, se tiene que llamar igual) y lo que haya en el input.files[0] --> crea un key-value. Key=fotoSubida, value lo que haya en el input.files[0]
-   * usuarioID --> accede al usuario y saca su id
-   * Llama a la función actualizarImagenPerfil de userService y le pasa el id del usuario y el formData con los datos del input.
-   * Cuando recibe la respuesta: pone el cargando (spinner) en false, lo deja de mostar, pone perfilSinfoto en false porque ya va a tener una imagen
-   * y si hay respuesta y la respuesta tiene la propiedad url con datos entonces:
-   * le pasa esa url a imagenPerfilUusario y llama al messageServie para que muestre el mensaje en pantalla.
-   * Por ultimo this.obtenerUsuarioPorID(usuarioId) --> actualiza todos los datos del usuario cuando todo ha terminado.
-   *
-   *
-   */
-  subirFotoPerfil(event: Event) {
-    const input = event.target as HTMLInputElement;
-
-    this.cargando = true;
-    if (input.files && input.files[0]) {
-      const formData = new FormData();
-      formData.append('imagenPerfil', input.files[0]);
-
-      const usuarioId = this.userData.usuario.id;
-
-      this.userService.actualizarImagenPerfil(usuarioId, formData).subscribe({
-        next: (response) => {
-          this.cargando = false;
-          this.perfilSinFoto = false;
-          if (response && response.url) {
-            this.imagenPerfilUsuario = response.url;
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Datos guardados',
-              detail: 'La imagen de perfil se ha actualizado correctamente.',
-            });
-          }
-          this.obtenerUsuarioPorID(usuarioId);
-        },
-        error: (error) => {
-          console.error('Error al actualizar la imagen del perfil:', error);
-        },
-      });
-    }
-  }
-
-  /**
-   *
-   * if (!this.userData?.usuario?.id) return --> Si no existe usuario logueado o no tiene id no hace nada
-   * this.cargando = true --> muestra spinner de carga mientras se elimina la foto
-   * this.userService.eliminarFotoPerfil ... --> Envía una solicitud para eliminar la foto del usuario
-   * next: () => { ... } --> Se ejecuta si la petición fue exitosa --> Desactiva el spinner de carga -- No actualiza imagenPerfilUsuario porque lo hará la suscripción a usuario$
-   * error: (err) => { ... } --> se ejecuta si hubiese algun error en la eliminación de la foto
-   */
-  eliminarFotoPerfil(): void {
-    if (!this.userData?.usuario?.id) return;
-
-    this.cargando = true;
-
-    this.userService.eliminarFotoPerfil(this.userData.usuario.id).subscribe({
-      next: () => {
-        this.cargando = false;
-        this.perfilSinFoto = true;
-
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Foto eliminada',
-          detail: 'La foto de perfil se ha eliminado correctamente.',
-        });
-      },
-      error: (err) => {
-        this.cargando = false;
-        console.error('Error al eliminar la foto de perfil:', err);
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'No se pudo eliminar la imagen del perfil.',
-        });
-      },
-    });
-  }
-
-  /**
-   *
-   * Recibe el objeto "usuario" actualizado
-   * usuario?.fotoPerfil --> verifica si el usuario tiene alguna foto de perfil, si existe se asigna a this.imagenPerfilUsuario
-   * : ../../assets/user... --> asigna la imagen de perfil genérica
-   */
-  private actualizarFotoPerfil(usuario: Usuario['usuario'] | null) {
-    console.log('usuario: ', usuario);
-
-    this.imagenPerfilUsuario = usuario?.fotoPerfil ? usuario.fotoPerfil : '../../../assets/user/logOn.gif';
-  }
-
-  modalEliminarFotoPerfil(usuario: any) {
-    const titulo: string = '¡ATENCIÓN: Vas a eliminar tu foto de perfil!';
-    const mensaje: string = '¿Estás seguro que deseas eliminar tu foto de perfil?';
-
-    const dialogRef = this.dialog.open(HelpModalComponent, {
-      data: { title: titulo, message: mensaje, showAcceptButton: true },
-      disableClose: true,
-    });
-
-    dialogRef.afterClosed().subscribe((confirmar) => {
-      if (confirmar) {
-        this.eliminarFotoPerfil();
-      }
-    });
-  }
-
   verPerfilPublico() {
     const usuario = { id: this.userData.usuario.id };
 
     this.navCtrl.navigateRoot(['/perfil-publico'], {
       queryParams: usuario,
+    });
+  }
+
+  // =======================
+  // GESTIÓN DE VEHÍCULOS
+  // =======================
+  obtenerVehiculos() {
+    const userDataString = localStorage.getItem('userData');
+    if (!userDataString) return;
+
+    const usuario = JSON.parse(userDataString);
+    if (!usuario?.usuario?.id) return;
+
+    this.vehiculosServicesService.obtenerVehiculosUsuario(usuario.usuario.id).subscribe({
+      next: (resultado: any) => {
+        const listaVehiculos = resultado?.vehiculos || [];
+        console.log('Vehículos: ', listaVehiculos);
+
+        this.funcionesUsuario.vehiculos_usuario = listaVehiculos;
+      },
+      error: (err) => {
+        console.error('Error al obtener los vehículos:', err);
+        this.funcionesUsuario.vehiculos_usuario = [];
+      },
     });
   }
 
@@ -678,30 +688,6 @@ export class MiPerfilPage implements OnInit {
     });
   }
 
-  /**
-   * Función para obtener la lista de vehículos de un usuario.   *
-   */
-  obtenerVehiculos() {
-    const userDataString = localStorage.getItem('userData');
-    if (!userDataString) return;
-
-    const usuario = JSON.parse(userDataString);
-    if (!usuario?.usuario?.id) return;
-
-    this.vehiculosServicesService.obtenerVehiculosUsuario(usuario.usuario.id).subscribe({
-      next: (resultado: any) => {
-        const listaVehiculos = resultado?.vehiculos || [];
-        console.log('Vehículos: ', listaVehiculos);
-
-        this.funcionesUsuario.vehiculos_usuario = listaVehiculos;
-      },
-      error: (err) => {
-        console.error('Error al obtener los vehículos:', err);
-        this.funcionesUsuario.vehiculos_usuario = [];
-      },
-    });
-  }
-
   filtrarModelosEditando(coche: any) {
     if (!coche.marca) return;
     const vehiculo = this.listadoCoches.find((c) => c.marca === coche.marca);
@@ -712,12 +698,6 @@ export class MiPerfilPage implements OnInit {
     }
   }
 
-  /**
-   * Función para mostrar las imágenes de colores de los coches
-   * según el color que se tenga seleccionado del coche.   *
-   * @param color
-   * @returns
-   */
   mostrarColorCoche(color: string): string {
     const blanco: string = '../../../assets/ColoresCoches/Blanco.png';
     const negro: string = '../../../assets/ColoresCoches/Negro.png';
@@ -762,9 +742,6 @@ export class MiPerfilPage implements OnInit {
     }
   }
 
-  /**
-   * Para mostrar (o no) el selector de marca, modelo y color de coche
-   */
   botonAnadirVehiculo() {
     this.mostrarSelectorVehiculo = !this.mostrarSelectorVehiculo;
   }

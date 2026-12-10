@@ -162,6 +162,10 @@ export class PrimerPasoComponent implements OnInit {
           this.calcularHoraMinima();
         }
 
+        if (viajeActualizado.coche !== undefined){
+          this.cocheSeleccionado = viajeActualizado.coche
+        }
+
         this.cdr.detectChanges();
       }
     });
@@ -475,7 +479,7 @@ export class PrimerPasoComponent implements OnInit {
 
     if (opcion !== null && opcion !== undefined) {
       if (typeof opcion === 'object') {
-        nuevaPlaza = opcion.valor || opcion.descripcion || opcion.id || String(opcion);
+        nuevaPlaza = opcion?.valor ?? opcion?.descripcion ?? opcion.id ?? String(opcion);
       } else {
         nuevaPlaza = String(opcion);
       }
