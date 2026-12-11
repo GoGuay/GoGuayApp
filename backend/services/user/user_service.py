@@ -191,14 +191,17 @@ def login_google():
     if not id_token_google:
         return jsonify({"error": "falta el token de Google"}), 400
     
+    client_id = (GOOGLE_CLIENT_ID or os.getenv('GOOGLE_CLIENT_ID') or '').strip()
+
     try:
         id_info = id_token.verify_oauth2_token(
             id_token_google,
             google_requests.Request(),
-            GOOGLE_CLIENT_ID
+            client_id,
+            clock_skew_in_seconds=10
         )
         email = id_info.get('email', '').lower()
-        nombre = id_info.get('given_name', id_info.get('name',''))
+        nombre = id_info.get('given_name', id_info.get('name', ''))
         apellidos = id_info.get('family_name', '')
         foto_perfil = id_info.get('picture')
 
@@ -211,8 +214,8 @@ def login_google():
                 "mensaje": "Inicio de sesión correcto",
                 "access_token": access_token,
                 "usuario": usuario_existente.serialize()
-            }),200
-        else:                   
+            }), 200
+        else:
             return jsonify({
                 "usuarioExistente": False,
                 "datosGoogle": {
@@ -221,11 +224,12 @@ def login_google():
                     "apellidos": apellidos,
                     "foto_perfil": foto_perfil
                 }
-            }),200
-    except ValueError:
-            return jsonify({"error": "Token de Google inválido o expirado"}), 401
+            }), 200
+    except ValueError as e:
+        print(f"❌ ValueError en verify_oauth2_token (client_id={client_id}): {str(e)}")
+        return jsonify({"error": "Token de Google inválido o expirado", "detalle": str(e)}), 401
     except Exception as e:
-            return jsonify({"error": f"Error en la verificación de Google: {str(e)}"}),500
+        return jsonify({"error": f"Error en la verificación de Google: {str(e)}"}), 500
 
 ## LOGIN DEL USUARIO AL SISTEMA ##
 @user_blueprint.route('/login', methods=['POST'])
