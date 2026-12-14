@@ -1,5 +1,4 @@
 {
-  "************************PARTES COMUNES Y REUTILIZABLES*****************************": "",
   "SELECTOR_GENERO": {
     "LABEL": "Tu género",
     "INFO": "Es la vivencia interna e individual de una persona, que se expresa a través de la identidad, la vestimenta o el comportamiento. No está relacionado con el sexo asignado al nacer y no se limita solo a hombre o mujer.",
@@ -161,6 +160,72 @@
       "RURAL": "Naturaleza y escapadas rurales"
     }
   },
+  "NUEVOVIAJE": {
+    "NUEVO_VIAJE": {
+      "ORIGEN": "Origen: ",
+      "BOTÓN_MI_UBICACION": "Mi ubicación",
+      "ARIALABEL_BOTON_MI_UBICACION": "Obtener mi ubicación actual automáticamente",
+      "DESTINO": "Destino: ",
+      "PLAZAS_DISPONIBLES": "Plazas disponibles: ",
+      "ARIALABEL_AVISO_INICIOSESION": "Aviso de inicio de sesión",
+      "ARIALABEL_AYUDA_INICIO_REGISTRO": "Ayuda para iniciar sesión o registrarse",
+      "BOTÓN_PUBLICA_TU_VIAJE": "Publica tu viaje",
+      "BOTON_PUBLICAR_TOOLTIP": "Puedes acceder al menú para publicar un nuevo viaje sin necesidad de rellenar los campos anteriores."
+    },
+    "RESUMEN_DINAMICO": {
+      "RESUMEN_VIAJE": "Resumen del viaje",
+      "ORIGEN": "Origen",
+      "DESTINO": "Destino",
+      "COCHE_SELECCIONADO": "Coche seleccionado: ",
+      "BOTON_MODIFICAR_VIAJE": "Modificar viaje",
+      "EDITAR_ORIGEN": "Editar ciudad de salida",
+      "CANCELAR_EDICION_SALIDA": "Cancelar edición de la ciudad de salida",
+      "EDITAR_DESTINO": "Editar ciudad de destino",
+      "CANCELAR_EDICION_DESTINO": "Cancelar edición de la ciudad de destino",
+      "EDITAR_COCHE": "Editar coche con el que viajaré",
+      "CANCELAR_EDICION_COCHE": "Cancelar edición del coche con el que viajaré",
+      "PLAZAS_DISPONIBLES": "Plazas disponibles",
+      "FECHA_IDA": "Fecha de ida",
+      "HORA_SALIDA": "Hora de salida",
+      "EDITAR_PLAZAS": "Editar número de plazas disponibles",
+      "CANCELAR_EDICION_PLAZAS": "Cancelar edición de la ciudad de destino",
+      "EDITAR_FECHA_SALIDA": "Editar la fecha de salida",
+      "CANCELAR_EDICION_FECHA_SALIDA": "Cancelar edición de la fecha de salida",
+      "EDITAR_HORA_SALIDA": "Editar la hora de salida",
+      "CANCELAR_EDICION_HORA_SALIDA": "Cancelar la edición de la hora de salida"
+    },
+    "PRIMER_PASO": {
+      "ELIGE_FECHA": "Elige la fecha del viaje",
+      "FECHA_SELECCIONADA": "Fecha seleccionada: ",
+      "HORA_SALIDA": "Hora de salida: ",
+      "SELECCIONA_HORA": "Selecciona la hora",
+      "HORA_SELECCIONADA": "Hora seleccionada: ",
+      "ERROR_HORA_MINIMA": "La hora de salida debe ser, como mínimo, una hora más a la actual.",
+      "NUMERO_PLAZAS_LIBRES": "NÚMERO DE PLAZAS LIBRES",
+      "SELECCIONA_NUMERO_PASAJEROS": "Selecciona el número de pasajeros que pueden viajar contigo:",
+      "COCHE_PARA_VIAJAR": "COCHE PARA VIAJAR",
+      "MODO_RESERVA": {
+        "TITULO": "MODO DE RESERVA",
+        "ACEPTACION_MANUAL_TITULO": "Aceptación manual",
+        "ACEPTACION_MANUAL_DESCRIPCION": "Tu decides quien viaja contigo aceptando cada reserva. ",
+        "ACEPTACION_AUTO_TITULO": "Aceptación automática",
+        "ACEPTACION_AUTO_DESCRIPCION": "La reserva se acepta automaticamente sin tu intervención"
+      },
+      "RECORDATORIO_TODOS_DATOS": "Recuerda que debes introducir todos los datos para poder continuar.",
+      "MENSAJE_ERROR": {
+        "TITULO": "Faltan datos",
+        "MENSAJE": "Por favor, completa todos los campos para poder continuar."
+      }
+    },
+
+    "NO_REGISTRADO_LOGIN": "Debes registrarte o iniciar sesión para publicar un viaje",
+    "CARNET_NO_REGISTRADO": "Aún no tienes registrado tu carnet de conducir para poder publicar un viaje",
+    "AYUDA_TOOLTIP": "Ayuda para publicar un viaje",
+
+    "TITULO_MODAL_AYUDA": "Ayuda",
+    "MENSAJE_AYUDA_CARNET": "Necesitas registrar tu carnet de conducir en los ajustes de tu perfil para poder publicar un viaje.",
+    "MENSAJE_AYUDA_LOGIN_REG": "<p>Necesitas <a href=\"/login\">iniciar sesión</a> o <a href=\"/registro\">registrarte</a> previamente antes de poder publicar un viaje.</p>"
+  },
 
   "DATOS_CONTACTO": {
     "TITULO": "Datos de contacto",
@@ -215,71 +280,6 @@
     },
     "INFO": "*Si no encuentras tu vehículo, ponte en contacto con nosotros:",
     "ENVIAR_CORREO": "Enviar correo electrónico de contacto"
-  },
-
-  "_NuevoViaje": "/nuevo-viaje",
-  "NUEVOVIAJE": {
-    "NUEVO_VIAJE": {
-      "ORIGEN": "Origen: ",
-      "BOTÓN_MI_UBICACION": "Mi ubicación",
-      "ARIALABEL_BOTON_MI_UBICACION": "Obtener mi ubicación actual automáticamente",
-      "DESTINO": "Destino: ",
-      "PLAZAS_DISPONIBLES": "Plazas disponibles: ",
-      "ARIALABEL_AVISO_INICIOSESION": "Aviso de inicio de sesión",
-      "ARIALABEL_AYUDA_INICIO_REGISTRO": "Ayuda para iniciar sesión o registrarse",
-      "BOTÓN_PUBLICA_TU_VIAJE": "Publica tu viaje",
-      "BOTON_PUBLICAR_TOOLTIP": "Puedes acceder al menú para publicar un nuevo viaje sin necesidad de rellenar los campos anteriores."
-    },
-    "RESUMEN_DINAMICO": {
-      "RESUMEN_VIAJE": "Resumen del viaje",
-      "COCHE_SELECCIONADO": "Coche seleccionado: ",
-      "BOTON_MODIFICAR_VIAJE": "Modificar viaje",
-      "EDITAR_ORIGEN": "Editar ciudad de salida",
-      "CANCELAR_EDICION_SALIDA": "Cancelar edición de la ciudad de salida",
-      "EDITAR_DESTINO": "Editar ciudad de destino",
-      "CANCELAR_EDICION_DESTINO": "Cancelar edición de la ciudad de destino",
-      "EDITAR_COCHE": "Editar coche con el que viajaré",
-      "CANCELAR_EDICION_COCHE": "Cancelar edición del coche con el que viajaré",
-      "EDITAR_PLAZAS": "Editar ciudad de destino",
-      "CANCELAR_EDICION_PLAZAS": "Cancelar edición de la ciudad de destino",
-      "EDITAR_FECHA_SALIDA": "Editar la fecha de salida",
-      "CANCELAR_EDICION_FECHA_SALIDA": "Cancelar edición de la fecha de salida",
-      "EDITAR_HORA_SALIDA": "Editar la hora de salida",
-      "CANCELAR_EDICION_HORA_SALIDA":"Cancelar la edición de la hora de salida"
-
-
-    },
-    "PRIMER_PASO": {
-      "ELIGE_FECHA": "Elige la fecha del viaje",
-      "FECHA_SELECCIONADA": "Fecha seleccionada: ",
-      "HORA_SALIDA": "Hora de salida: ",
-      "SELECCIONA_HORA": "Selecciona la hora",
-      "HORA_SELECCIONADA": "Hora seleccionada: ",
-      "ERROR_HORA_MINIMA": "La hora de salida debe ser, como mínimo, una hora más a la actual.",
-      "NUMERO_PLAZAS_LIBRES": "NÚMERO DE PLAZAS LIBRES",
-      "SELECCIONA_NUMERO_PASAJEROS": "Selecciona el número de pasajeros que pueden viajar contigo:",
-      "COCHE_PARA_VIAJAR": "COCHE PARA VIAJAR",
-      "MODO_RESERVA": {
-        "TITULO": "MODO DE RESERVA",
-        "ACEPTACION_MANUAL_TITULO": "Aceptación manual",
-        "ACEPTACION_MANUAL_DESCRIPCION": "Tu decides quien viaja contigo aceptando cada reserva. ",
-        "ACEPTACION_AUTO_TITULO": "Aceptación automática",
-        "ACEPTACION_AUTO_DESCRIPCION": "La reserva se acepta automaticamente sin tu intervención"
-      },
-      "RECORDATORIO_TODOS_DATOS": "Recuerda que debes introducir todos los datos para poder continuar.",
-      "MENSAJE_ERROR": {
-        "TITULO": "Faltan datos",
-        "MENSAJE": "Por favor, completa todos los campos para poder continuar."
-      }
-    },
-
-    "NO_REGISTRADO_LOGIN": "Debes registrarte o iniciar sesión para publicar un viaje",
-    "CARNET_NO_REGISTRADO": "Aún no tienes registrado tu carnet de conducir para poder publicar un viaje",
-    "AYUDA_TOOLTIP": "Ayuda para publicar un viaje",
-
-    "TITULO_MODAL_AYUDA": "Ayuda",
-    "MENSAJE_AYUDA_CARNET": "Necesitas registrar tu carnet de conducir en los ajustes de tu perfil para poder publicar un viaje.",
-    "MENSAJE_AYUDA_LOGIN_REG": "<p>Necesitas <a href=\"/login\">iniciar sesión</a> o <a href=\"/registro\">registrarte</a> previamente antes de poder publicar un viaje.</p>"
   },
 
   "********************************** PAGINA BUSQUEDA VIAJES *************************************": "/busqueda-viajes",

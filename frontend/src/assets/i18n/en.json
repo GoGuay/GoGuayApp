@@ -1,6 +1,5 @@
 {
-  "************************PARTES COMUNES Y REUTILIZABLES*****************************": "",
-"SELECTOR_GENERO": {
+  "SELECTOR_GENERO": {
     "LABEL": "Your gender",
     "INFO": "It is a person's internal and individual experience, expressed through identity, clothing, or behavior. It is not related to the sex assigned at birth and is not limited only to man or woman.",
     "SELECCIONA": "Select your gender",
@@ -54,62 +53,180 @@
     "BUSCA_LOCALIDAD": "Search for a location",
     "EMAIL_EJEMPLO": "email@example.com"
   },
-  "__MiPerfil": "Componente MI PERFIL - /mi-perfil --------- FINALIZADO agosto 2026",
-"MIPERFIL": {
-    "TITULO": "My profile",
-    "DESCRIPCION": "In this section, you can view and edit your personal information, as well as add your vehicles and travel preferences",
-    "BTN_GUARDAR_HELP": "Save any changes made to your profile",
+  "MODAL_HELP": {
+    "VER_MAS_DETALLES": "Ver más detalles",
+    "ARIA_VER_MAS_DETALLES": "Ver más detalles",
+    "CERRAR": "Cerrar",
+    "ARIA_CERRAR": "Cerrar ventana",
+    "CREAR_VIAJE_VUELTA": "Crear viaje de vuelta",
+    "ARIA_CREAR_VIAJE_VUELTA": "Crear un viaje de vuelta",
+    "ACEPTAR": "Aceptar",
+    "ARIA_ACEPTAR": "Aceptar",
+    "ARIA_ACEPTAR_CONDICIONES": "Aceptar las condiciones",
+    "NO_ACEPTAR": "No aceptar"
+  },
+  "BOTONES": {
+    "HOME": {
+      "PUBLICA_TU_VIAJE_AQUI": "Publica tu viaje aquí",
+      "BUSCA_TU_VIAJE_AQUI": "Busca tu viaje aquí",
+      "CENTRO_DE_AYUDA": "Consulta aquí"
+    },
+    "LOGIN": {
+      "INICIAR_SESION": "Iniciar sesión"
+    },
+    "MIPERFIL": {
+      "ANADIR_FOTO_PERFIL_MATTOOLTIP": "Añadir o cambiar la foto de perfil",
+      "ANADIR_FOTO_PERFIL_ARIALABEL": "Añadir o cambiar la foto de perfil",
+      "ELIMINAR_FOTO_PERFIL_MATTOOLTIP": "Eliminar la foto de perfil",
+      "ELIMINAR_FOTO_PERFIL_ARIALABEL": "Eliminar la foto de perfil",
+      "ASI_ME_VEN_LOS_DEMAS": "Así me ven los demás",
+      "GUARDAR": "Guardar"
+    },
+    "TABLAVEHICULOS": {
+      "ANADIR_VEHICULO": "Añadir vehículo",
+      "EDITAR_ARIALABEL": "Editar vehículo {{marca}} {{modelo}} de color {{color}}",
+      "ELIMINAR_ARIALABEL": "Eliminar vehículo {{marca}} {{modelo}} de color {{color}}",
+      "GUARDAR_TRAS_EDITAR_ARIALABEL": "Guardar vehículo {{marca}} {{modelo}} de color {{color}}",
+      "GUARDAR_VEHICULO": "Guardar vehículo",
+      "CANCELAR": "Cancelar"
+    },
+    "DATOSCONTACTO": {
+      "GUARDAR": "Guardar"
+    }
+  },
+  "LOGIN": {
+    "TITULO": "Introduce tu correo y contraseña",
+    "EMAIL_LABEL": "Email",
+    "ERROR_EMAIL_OGLIGATORIO": "El email es obligatorio",
+    "ERROR_EMAIL_NOVALIDO": "Por favor, introduce un email correcto",
+    "PASSWORD_LABEL": "Contraseña",
+    "ERROR_PASSWORD_OGLIGATORIO": "La contraseña es obligatoria",
+    "RECUERDAME_CHECK": "Recuérdame",
+    "PASSWORD_OLVIDADO": "¿No recuerdas tu contraseña actual?",
+    "REGISTRARSE_TEXTO": "¿Aún no estás registrado?",
+    "REGISTRARSE_BOTON": "Regístrate aquí"
+  },
+  "MIPERFIL": {
+    "TITULO": "Mi perfil",
+    "DESCRIPCION": "En esta sección podrás consultar y modificar tu información personal, así como añadir tus vehículos y preferencias en el viaje",
+    "BTN_GUARDAR_HELP": "Guarda cualquier modificación realizada en tu perfil",
     "MODAL_ELIMINAR_FOTO": {
-      "TITULO": "ATTENTION: You are about to delete your profile picture!",
-      "MENSAJE": "Are you sure you want to delete your profile picture?"
+      "TITULO": "¡ATENCIÓN: Vas a eliminar tu foto de perfil!",
+      "MENSAJE": "¿Estás seguro que deseas eliminar tu foto de perfil?"
     },
     "INFO_PERSONAL": {
-      "TITULO": "Personal information",
-      "ALT_IMG_PERFIL": "Your profile picture is shown here",
-
-      "LABEL_NOMBRE": "First name",
-      "NOMBRE_OBLIGATORIO": "First name is required",
-      "LABEL_APELLIDOS": "Last name",
-      "APELLIDOS_OBLIGATORIO": "Last name is required",
+      "TITULO": "Información personal",
+      "ALT_IMG_PERFIL": "Aquí se muestra tu imagen de perfil",
+      "LABEL_NOMBRE": "Nombre",
+      "NOMBRE_OBLIGATORIO": "El nombre es un dato obligatorio",
+      "LABEL_APELLIDOS": "Apellidos",
+      "APELLIDOS_OBLIGATORIO": "El apellido es un dato obligatorio",
       "PRONOMBRE": {
-        "LABEL": "Pronoun",
-        "INFO": "A word we use to refer to a person without saying their name. Everyone can choose the pronouns they feel comfortable with, such as he, she, or they.",
-        "AYUDA": "Options to choose your pronoun are shown",
-        "ESCOGE_OPCION": "Choose your pronoun",
+        "LABEL": "Pronombre",
+        "INFO": "Palabra que usamos para referirnos a una persona sin decir su nombre. Cada persona puede elegir los pronombres con los que se siente cómoda, como él, ella o elle.",
+        "AYUDA": "Se muestran las opciones para elegir tu pronombre",
+        "ESCOGE_OPCION": "Escoge tu pronombre",
         "OPC_EL": "Él / He / Him",
         "OPC_ELLA": "Ella / She / Her",
         "OPC_ELLE": "Elle / They / Them",
-        "OPC_OTROS": "Other",
-        "OPC_NOUSO": "I don't use any",
-        "OPC_NORESPONDO": "Prefer not to say"
+        "OPC_OTROS": "Otros",
+        "OPC_NOUSO": "No uso ninguno",
+        "OPC_NORESPONDO": "Prefiero no responder"
       },
-      "LABEL_FECHANACIMIENTO": "Date of birth",
-      "LABEL_EDAD": "Age",
-      "LABEL_SOBRETI": "About you",
-      "AYUDA_SOBRETI": "Area where you can write free text",
-      "CARACTERES": "Characters used",
-      "SPINNER_TRADUCIENDO": "Translating..."
+      "LABEL_FECHANACIMIENTO": "Fecha de nacimiento",
+      "LABEL_EDAD": "Edad",
+      "LABEL_SOBRETI": "Sobre ti",
+      "AYUDA_SOBRETI": "Área para que puedas escribir un texto libre",
+      "CARACTERES": "Caracteres usados",
+      "SPINNER_TRADUCIENDO": "Traduciendo..."
     },
     "PREF_VIAJE": {
-      "LABEL": "My travel preferences",
-      "SUBTITULO": "When I travel, I prefer...",
-      "OPC_HABLAR": "To chat",
-      "OPC_MUSICA": "To listen to music",
-      "OPC_DORMIR": "To sleep",
-      "OPC_SILENCIO": "To travel in silence",
-      "LABEL_OTRAS": "Other travel preferences",
-      "MASCOTAS": "Pets allowed / I can travel with my pet",
-      "FUMAR": "Smoking allowed"
+      "LABEL": "Mis preferencias de viaje",
+      "SUBTITULO": "Cuando viajo prefiero...",
+      "OPC_HABLAR": "Hablar",
+      "OPC_MUSICA": "Escuchar música",
+      "OPC_DORMIR": "Dormir",
+      "OPC_SILENCIO": "Ir en silencio",
+      "LABEL_OTRAS": "Otras preferencias de viaje",
+      "MASCOTAS": "Admito mascotas / Puedo ir con mi mascota",
+      "FUMAR": "Se puede fumar"
     },
     "PREF_IA": {
-      "LABEL": "Your interests for AI",
-      "SUBTITULO": "Select your favorite plans and destinations to receive better trip suggestions:",
-      "PLAYA": "Beach and coastal getaways",
-      "OCIO_NOCTURNO": "Nightlife and festivals / Pride",
-      "CULTURA": "Culture, museums, and street art",
-      "RURAL": "Nature and rural getaways"
+      "LABEL": "Tus intereses para la IA",
+      "SUBTITULO": "Selecciona tus planes y destinos favoritos para recibir mejores sugerencias de viaje:",
+      "PLAYA": "Playa y escapadas costeras",
+      "OCIO_NOCTURNO": "Ocio nocturno y festivales / Orgullo",
+      "CULTURA": "Cultura, museos y arte urbano",
+      "RURAL": "Naturaleza y escapadas rurales"
     }
   },
+  "NUEVOVIAJE": {
+    "NUEVO_VIAJE": {
+      "ORIGEN": "Origin: ",
+      "BOTÓN_MI_UBICACION": "My location",
+      "ARIALABEL_BOTON_MI_UBICACION": "Get my current location automatically",
+      "DESTINO": "Destination: ",
+      "PLAZAS_DISPONIBLES": "Available seats: ",
+      "ARIALABEL_AVISO_INICIOSESION": "Sign-in notice",
+      "ARIALABEL_AYUDA_INICIO_REGISTRO": "Help signing in or registering",
+      "BOTÓN_PUBLICA_TU_VIAJE": "Publish your trip",
+      "BOTON_PUBLICAR_TOOLTIP": "You can access the menu to publish a new trip without filling in the previous fields."
+    },
+    "RESUMEN_DINAMICO": {
+      "RESUMEN_VIAJE": "Trip summary",
+      "ORIGEN": "Origin",
+      "DESTINO": "Destination",
+      "COCHE_SELECCIONADO": "Selected car: ",
+      "BOTON_MODIFICAR_VIAJE": "Edit trip",
+      "EDITAR_ORIGEN": "Edit departure city",
+      "CANCELAR_EDICION_SALIDA": "Cancel editing departure city",
+      "EDITAR_DESTINO": "Edit destination city",
+      "CANCELAR_EDICION_DESTINO": "Cancel editing destination city",
+      "EDITAR_COCHE": "Edit car I will travel with",
+      "CANCELAR_EDICION_COCHE": "Cancel editing car I will travel with",
+      "PLAZAS_DISPONIBLES": "Available seats",
+      "FECHA_IDA": "Departure date",
+      "HORA_SALIDA": "Departure time",
+      "EDITAR_PLAZAS": "Edit number of available seats",
+      "CANCELAR_EDICION_PLAZAS": "Cancel editing destination city",
+      "EDITAR_FECHA_SALIDA": "Edit departure date",
+      "CANCELAR_EDICION_FECHA_SALIDA": "Cancel editing departure date",
+      "EDITAR_HORA_SALIDA": "Edit departure time",
+      "CANCELAR_EDICION_HORA_SALIDA": "Cancel editing departure time"
+    },
+    "PRIMER_PASO": {
+      "ELIGE_FECHA": "Choose the trip date",
+      "FECHA_SELECCIONADA": "Selected date: ",
+      "HORA_SALIDA": "Departure time: ",
+      "SELECCIONA_HORA": "Select the time",
+      "HORA_SELECCIONADA": "Selected time: ",
+      "ERROR_HORA_MINIMA": "The departure time must be at least one hour later than the current time.",
+      "NUMERO_PLAZAS_LIBRES": "Number of free seats",
+      "SELECCIONA_NUMERO_PASAJEROS": "Select the number of passengers who can travel with you:",
+      "COCHE_PARA_VIAJAR": "Car to travel with",
+      "MODO_RESERVA": {
+        "TITULO": "Booking mode",
+        "ACEPTACION_MANUAL_TITULO": "Manual acceptance",
+        "ACEPTACION_MANUAL_DESCRIPCION": "You decide who travels with you by accepting each booking. ",
+        "ACEPTACION_AUTO_TITULO": "Automatic acceptance",
+        "ACEPTACION_AUTO_DESCRIPCION": "The booking is accepted automatically without your intervention"
+      },
+      "RECORDATORIO_TODOS_DATOS": "Remember that you must enter all the details to continue.",
+      "MENSAJE_ERROR": {
+        "TITULO": "Missing data",
+        "MENSAJE": "Please complete all fields to continue."
+      }
+    },
+
+    "NO_REGISTRADO_LOGIN": "You must register or sign in to publish a trip",
+    "CARNET_NO_REGISTRADO": "You haven't registered your driver's license yet to publish a trip",
+    "AYUDA_TOOLTIP": "Help publishing a trip",
+
+    "TITULO_MODAL_AYUDA": "Help",
+    "MENSAJE_AYUDA_CARNET": "You need to register your driver's license in your profile settings to publish a trip.",
+    "MENSAJE_AYUDA_LOGIN_REG": "<p>You need to <a href=\"/login\">sign in</a> or <a href=\"/registro\">register</a> beforehand before you can publish a trip.</p>"
+  },
+
   "TABLA_VEHICULOS": {
     "TITULO": "My vehicles",
     "SIN_VEHICULOS": "You have no vehicles added",
@@ -136,23 +253,6 @@
     "ENVIAR_CORREO": "Send contact email"
   },
 
-  "BOTON": {
-    "GUARDAR": "Save",
-    "VERIF_TU_IDENTIDAD": "Verify your identity",
-    "CONFIRMAR_CODIGO_TFNO": "Confirm code",
-    "ELEGIR_ARCHIVOS": "Choose files",
-    "CAMBIAR": "Change!",
-    "ELIMINAR_CTA": "Delete my account",
-    "ELIMINAR": "Delete profile",
-    "CANCELAR:": "Cancel",
-    "PUBLICA_TU_VIAJE_AQUI": "Post your next trip here",
-    "BUSCA_TU_VIAJE_AQUI": "Search for your next trip here",
-    "CONSULTA_AQUI": "Check here",
-    "PUBLICAR_VIAJE": "Post your trip",
-    "CENTROAYUDA": "Visit our help center"
-  },
-
-  "********************************** PAGINA BUSQUEDA VIAJES *************************************": "/busqueda-viajes",
   "BUSCADOR": {
     "TITULO": "Are you looking for a trip?",
     "BUSCAR_VIAJE_DESDE": "From...",
@@ -478,47 +578,7 @@
     "SUBTITULO2": "You can change your current password again through the Settings page in the user menu."
   },
   "SaldoYTransferencias": "Balance and transfers modal and page",
-  "SALDO": {
-    "SALDOTRANSF": "Balance and transfers",
-    "TITULO": "Balance and transfers",
-    "SUBTITULO1": "In this section you can check your available balance, view the latest movements, set your top-up methods and make top-ups",
-    "SUBTITULO2": "If you have a balance, you can transfer it to your bank account.",
-    "TU_SALDO": "Your balance",
-    "SALDO_TITULO": "Current balance:",
-    "MOV_TITULO": "Latest movements:",
-    "MOV_FECHA": "Date",
-    "MOV_CONCEPTO": "Concept",
-    "MOV_ABONO_GASTO": "Credit/Debit",
-    "MOV_SALDO_FINAL": "Final balance",
-    "CONCEPTO_VIAJE": "Trip",
-    "CONCEPTO_RECARGA": "Top-up",
-    "CONCEPTO_PASAJERO": "Passenger",
-    "METODOS_TITULO": "Your top-up methods:",
-    "MIS_TARJETAS": "My linked cards",
-    "TARJETA": "Card",
-    "ANADIRTARJETA_BOTON": "Add credit card",
-    "ALIAS_TARJETA": "Card alias",
-    "NUM_TARJETA": "Card number",
-    "PAGO_PAYPAL": "Payment by Paypal",
-    "PAYPAL_BOTON": "Let's go to Paypal!",
-    "TRANSF_TITULO": "Transfers to your bank account:",
-    "TRANSF_IMPORTE": "Transferred amount",
-    "TRANS_CONCEPTO": "Transfer to account",
-    "SALDO": "Balance"
-  },
-  "_NuevoViaje": "/nuevo-viaje",
-  "NUEVOVIAJE": {
-    "PLACE_DONDE_COMIENZA": "Where does the trip start?",
-    "PLACE_HASTA_DONDE": "How far is the trip?",
-    "PLACE_NUM_PLAZAS": "Number of seats",
-    "NO_REGISTRADO_LOGIN": "You must register or log in to publish a trip",
-    "CARNET_NO_REGISTRADO": "You have not yet registered your driving license to publish a trip",
-    "AYUDA_TOOLTIP": "Help for publishing a trip",
-    "BOTON_PUBLICAR_TOOLTIP": "You can access the menu to publish a new trip without needing to fill in the previous fields.",
-    "TITULO_MODAL_AYUDA": "Help",
-    "MENSAJE_AYUDA_CARNET": "You need to register your driving license in your profile settings to publish a trip.",
-    "MENSAJE_AYUDA_LOGIN_REG": "<p>You need to <a href=\"/login\">log in</a> or <a href=\"/registro\">register</a> before you can publish a trip.</p>"
-  },
+
   "_CentroDeAyuda": " Help center",
   "CENTRODEAYUDA": {
     "TITULO": "Help Center",

@@ -33,7 +33,7 @@
                       id="label-origen"
                       class="me-2 text-nowrap flex-shrink-0"
                     >
-                      {{ 'NUEVOVIAJE.NUEVO_VIAJE.ORIGEN' | translate }}
+                      {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.ORIGEN' | translate }}
                     </strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoOrigen) {
@@ -98,7 +98,7 @@
                 <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
                   <div class="d-flex align-items-center w-100 position-relative">
                     <i class="fi fi-rr-spain-map me-1 flex-shrink-0" aria-hidden="true"></i>
-                    <strong id="label-destino" class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.NUEVO_VIAJE.DESTINO' | translate }}</strong>
+                    <strong id="label-destino" class="me-2 text-nowrap flex-shrink-0"> {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.DESTINO' | translate }}</strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoDestino) {
                         <span class="text-truncate valor-localidad-fijo" aria-live="polite">
@@ -164,7 +164,7 @@
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoCoche) {
                         <span class="text-truncate valor-localidad-fijo" aria-live="polite">
-                          {{ currentViajeData?.coche?.marca }} {{ currentViajeData?.coche?.modelo }}
+                          {{ currentViajeData?.coche?.marca }} {{ currentViajeData?.coche?.modelo }} {{ currentViajeData?.coche?.color }}
                         </span>
                       }
                       @if (editandoCoche) {
@@ -218,7 +218,7 @@
                 <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
                   <div class="d-flex align-items-center w-100 position-relative">
                     <i class="fi fi-rs-users-alt me-1 flex-shrink-0"></i>
-                    <strong id="label-plazas" class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.NUEVO_VIAJE.PLAZAS_DISPONIBLES' | translate }}</strong>
+                    <strong id="label-plazas" class="me-2 text-nowrap flex-shrink-0"> {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.PLAZAS_DISPONIBLES' | translate }}</strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoPlazas) {
                         <span class="text-truncate valor-localidad-fijo" aria-live="polite">
@@ -271,7 +271,7 @@
                 <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
                   <div class="d-flex align-items-center w-100 position-relative">
                     <i class="fi fi-rr-calendar me-1 flex-shrink-0" aria-hidden="true"></i>
-                    <strong id="label-fecha" class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.PRIMER_PASO.FECHA_SELECCIONADA' | translate }}</strong>
+                    <strong id="label-fecha" class="me-2 text-nowrap flex-shrink-0"> {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.FECHA_IDA' | translate }}</strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoFecha) {
                         <span class="text-truncate valor-localidad-fijo" aria-live="polite">
@@ -284,7 +284,7 @@
                           type="date"
                           [(ngModel)]="currentViajeData.fecha_salida"
                           (ngModelChange)="onFieldChange(); guardarFecha()"
-                          class="form-control selecthour mt-0 w-100"
+                          class="form-control selecthour mt-0 w-60"
                           aria-labelledby="label-fecha"
                         />
                       }
@@ -319,7 +319,7 @@
                 <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
                   <div class="d-flex align-items-center w-100 position-relative">
                     <i class="fi fi-rr-calendar-clock me-1 flex-shrink-0" aria-hidden="true"></i>
-                    <strong id="label-hora" class="me-2 text-nowrap flex-shrink-0">{{ 'NUEVOVIAJE.PRIMER_PASO.HORA_SELECCIONADA' | translate }}</strong>
+                    <strong id="label-hora" class="me-2 text-nowrap flex-shrink-0"> {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.HORA_SALIDA' | translate }}</strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoHora) {
                         <span class="text-truncate valor-localidad-fijo" aria-live="polite">

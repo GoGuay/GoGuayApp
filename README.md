@@ -91,3 +91,10 @@ docker build -t prideride .
 
 1. cd docs
 2. npm start
+
+
+# BREAKPOINTS PARA LOS DISEÑOS RESPONSIVOS
+   - Móvil pequeño: hasta 576px
+   - Móvil / tablet vertical: hasta 768px
+   - Tablet / hasta escritorio: hasta 992px
+   - Escritorio: desde 992px

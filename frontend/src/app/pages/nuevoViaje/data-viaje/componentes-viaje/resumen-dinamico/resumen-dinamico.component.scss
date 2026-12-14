@@ -13,12 +13,14 @@
 
 .resumen-container {
   margin-top: 15px;
+
   .btn-toggle-resumen {
     width: 100%;
     border-radius: 20px;
     background-color: #f8f9fa;
     color: black;
     border: 1px solid var(--ion-color-primary);
+
     i {
       margin-right: 8px;
       vertical-align: middle;
@@ -40,6 +42,7 @@ div[slot="content"] {
 .list-unstyled {
   list-style: none;
   padding: 0;
+
   li {
     margin-bottom: 8px;
   }
@@ -75,6 +78,7 @@ div[slot="content"] {
 .flex-grow-1 app-selector-general {
   display: block;
   width: 100%;
+
   ::ng-deep input,
   ::ng-deep .select-container,
   ::ng-deep .input-wrapper {
@@ -131,6 +135,7 @@ button.btn_bg_cancel,
   display: flex;
   align-items: center;
   gap: 6px;
+
   button,
   .icon-btn {
     width: 32px !important;
@@ -290,19 +295,212 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
 
 
 @media (max-width: 768px) {
+  #resumen_viaje,
+  #resumen_viaje .resumen-container,
+  #resumen_viaje .resumen-content,
+  #resumen_viaje .row,
+  #resumen_viaje .col-md-6 {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
   #resumen_viaje {
     margin-left: 5px;
     margin-right: 5px;
+    margin-bottom: 20px !important;
     padding: 10px;
   }
+  .colours > .d-flex {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    row-gap: 6px;
+  }
 
-  .input-viaje {
+  /* 1ª línea: icono + label juntos ocupando el 100% de la fila */
+  .colours > .d-flex > i.fi {
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    margin-right: 6px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .colours strong[id^="label-"] {
+    flex: 0 0 calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    width: calc(100% - 24px) !important;
+    margin-right: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* 2ª línea: input/valor + botón de editar/cancelar juntos debajo */
+  .colours .flex-grow-1 {
+    flex: 0 0 calc(100% - 38px) !important;
+    width: calc(100% - 38px) !important;
+    max-width: calc(100% - 38px) !important;
+    min-width: 0 !important;
+  }
+
+  .colours .flex-grow-1 > div {
     width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .colours .botones_editar {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    margin-left: 6px !important;
+  }
+}
+@media (max-width: 992px) {
+  .line {
+    border-right: 2px dashed rgba(224, 166, 103, 0.4) !important;
+  }
+
+  .botones_editar {
+    margin-left: 1rem !important;
+  }
+
+}
+
+@media (min-width: 576px) {
+  .container-fluid {
+    max-width: 100% !important;
+    width: 95% !important;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+@media (min-width: 768px) {
+  .resumen-container,
+  .resumen-content,
+  #resumen_viaje,
+  #resumen_viaje .container,
+  #resumen_viaje .row {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #resumen_viaje {
+    height: auto !important;
+    min-height: 308px;
+    padding: 14px 16px !important;
+  }
+
+  #resumen_viaje .row>.col-md-6 {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    min-width: 0 !important;
+  }
+
+  #resumen_viaje .row > .col-md-6:first-child {
+    padding-right: 14px !important;
+  }
+
+  #resumen_viaje .row > .col-md-6:last-child {
+    padding-left: 14px !important;
+  }
+
+  /* Ajuste limpio de etiquetas, campos y botones */
+  #resumen_viaje strong[id^="label-"] {
+    font-size: 0.82rem !important;
+    white-space: nowrap;
+  }
+
+  #resumen_viaje .flex-grow-1 {
+    min-width: 0 !important;
+  }
+
+  #resumen_viaje .valor-localidad-fijo {
+    width: 100% !important;
+    margin-left: 4px !important;
+    padding: 0 10px !important;
+    font-size: 0.82rem !important;
+  }
+
+  #resumen_viaje .botones_editar {
+    flex: 0 0 auto !important;
+    margin-left: 6px !important;
   }
 }
 
 @media (min-width: 992px) {
   .btn-toggle-resumen {
     display: none !important;
+  }
+
+  #resumen_viaje {
+    height: 308px;
+    min-height: 308px;
+  }
+
+  .valor-localidad-fijo {
+    width: calc(100% - 40px) !important;
+    margin-left: 20px !important;
+    padding: 0 12px !important;
+    font-size: 0.75rem;
+  }
+
+  .selecthour {
+    width: 90%;
+  }
+#resumen_viaje app-selector-general ::ng-deep input,
+  #resumen_viaje app-selector-general ::ng-deep span,
+  #resumen_viaje app-selector-general ::ng-deep button,
+  #resumen_viaje app-selector-general ::ng-deep div {
+    font-size: 0.75rem !important;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 576px) {
+  .selecthour {
+    width: 90% !important;
+    border-radius: 35px;
+  }
+
+  .boton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .valor-localidad-fijo {
+    width: calc(100% - 12px) !important;
+    margin-left: 10px !important;
+    padding: 0 6px !important;
+    font-size: clamp(0.72rem, 3.4vw, 0.86rem) !important;
+    text-overflow: ellipsis;
+  }
+
+  .input-viaje,
+  .selecthour,
+  .selectDate,
+  app-selector-general ::ng-deep input {
+    font-size: clamp(0.72rem, 3.4vw, 0.86rem) !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    text-overflow: ellipsis;
+  }
+
+  .valor-localidad-fijo::placeholder,
+  .input-viaje::placeholder,
+  app-selector-general ::ng-deep input::placeholder {
+    font-size: clamp(0.68rem, 3.1vw, 0.8rem) !important;
+    text-overflow: ellipsis;
+  }
+
+  .line {
+    border-right: none !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
   }
 }
