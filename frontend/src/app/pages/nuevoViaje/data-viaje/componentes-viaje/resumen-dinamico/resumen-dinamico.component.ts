@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, HostListener, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, HostListener, OnDestroy, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { Platform, IonLabel } from '@ionic/angular/standalone';
+import { Platform, IonLabel, IonDatetime } from '@ionic/angular/standalone';
 import { TranslateModule } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
 import { TravelService } from 'src/app/core/travel-services/travel.service';
@@ -17,6 +17,7 @@ import { ControlLocalidad } from 'src/app/models/control-localidad/control-local
   selector: 'app-resumen-dinamico',
   standalone: true,
   imports: [
+    IonDatetime,
     IonLabel,
     MatIconModule,
     MatButtonModule,
@@ -31,6 +32,8 @@ import { ControlLocalidad } from 'src/app/models/control-localidad/control-local
   styleUrls: ['./resumen-dinamico.component.scss'],
 })
 export class ResumenDinamicoComponent implements OnInit, OnDestroy {
+  @ViewChild('resumenTimePicker') resumenTimePicker?: IonDatetime;
+
   //================
   // PROPIEDADES Y ESTADOS
   //================
@@ -39,7 +42,7 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   copiaViajeData: any = {};
 
-  //Estados de edición
+  // Estados de edición
   editandoOrigen: boolean = false;
   editandoDestino: boolean = false;
   editandoCoche: boolean = false;
@@ -54,6 +57,8 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   valorOriginalPlazas: string = '';
   valorOriginalFecha: string = '';
   valorOriginalHora: string = '';
+  private horaPreviaResumen: string = '';
+  private horaBorradorResumen: string = '';
 
   // Controles y selecciones específicas
   cocheSeleccionadoEdicion: any = null;
@@ -72,8 +77,7 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   opcionesVehiculos: { valor: string; descripcion: string }[] = [];
   private mapaVehiculos = new Map<string, any>();
 
-  //Diseño responsive
-
+  // Diseño responsive
   isDesktop: boolean = false;
   mostrarResumenMobile: boolean = false;
 
@@ -83,6 +87,7 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   onResize(event: any) {
     this.checkScreenSize();
   }
+
   //================
   // CICLO DE VIDA
   //================
@@ -109,6 +114,72 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  //================
+  // SELECTOR DE HORA (RUEDA)
+  //================
+  get horaResumenIso(): string {
+    const baseStr = this.horaBorradorResumen || this.currentViajeData?.hora_salida || '08:00';
+    const matchHora = String(baseStr).match(/(\d{1,2}):(\d{2})/);
+    const hh = matchHora ? matchHora[1].padStart(2, '0') : '08';
+    const mm = matchHora ? matchHora[2].padStart(2, '0') : '00';
+
+    const fechaRef = this.currentViajeData?.fecha_salida
+      ? new Date(this.currentViajeData.fecha_salida)
+      : new Date();
+
+    const fechaValida = !isNaN(fechaRef.getTime()) ? fechaRef : new Date();
+    const yyyy = fechaValida.getFullYear();
+    const mes = String(fechaValida.getMonth() + 1).padStart(2, '0');
+    const dia = String(fechaValida.getDate()).padStart(2, '0');
+
+    return `${yyyy}-${mes}-${dia}T${hh}:${mm}:00`;
+  }
+
+  activarEdicionHora(): void {
+    this.valorOriginalHora = this.currentViajeData?.hora_salida || '';
+    this.horaPreviaResumen = this.valorOriginalHora;
+    this.horaBorradorResumen = this.valorOriginalHora;
+    this.editandoHora = true;
+  }
+
+  onHoraResumenChange(event: any): void {
+    const raw = event?.detail?.value ?? event;
+    if (!raw || typeof raw !== 'string') return;
+
+    const matchHora = raw.match(/(\d{1,2}):(\d{2})/);
+    if (matchHora) {
+      this.horaBorradorResumen = `${matchHora[1].padStart(2, '0')}:${matchHora[2].padStart(2, '0')}`;
+    }
+  }
+
+  confirmarEdicionHora(): void {
+    const valorPicker = this.resumenTimePicker?.value;
+    if (typeof valorPicker === 'string') {
+      const matchHora = valorPicker.match(/(\d{1,2}):(\d{2})/);
+      if (matchHora) {
+        this.horaBorradorResumen = `${matchHora[1].padStart(2, '0')}:${matchHora[2].padStart(2, '0')}`;
+      }
+    }
+
+    if (this.horaBorradorResumen) {
+      this.currentViajeData.hora_salida = this.horaBorradorResumen;
+      this.onFieldChange();
+      this.guardarHora();
+    }
+
+    this.horaBorradorResumen = '';
+    this.horaPreviaResumen = '';
+    this.editandoHora = false;
+  }
+
+  cancelarEdicionHora(): void {
+    this.currentViajeData.hora_salida = this.valorOriginalHora;
+    this.travelService.setViajeData({ ...this.currentViajeData });
+    this.horaBorradorResumen = '';
+    this.horaPreviaResumen = '';
+    this.editandoHora = false;
   }
 
   //================
@@ -174,6 +245,27 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
       return fecha;
     }
     return '';
+  }
+
+  // Formato dd/mm/aaaa para vista móvil sin cortes
+  getFormattedDateMobile(): string {
+    const fecha = this.currentViajeData?.fecha_salida;
+    if (!fecha) return '';
+
+    const matchIso = String(fecha).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (matchIso) {
+      return `${matchIso[3]}/${matchIso[2]}/${matchIso[1]}`;
+    }
+
+    const date = new Date(fecha);
+    if (!isNaN(date.getTime())) {
+      const dia = String(date.getDate()).padStart(2, '0');
+      const mes = String(date.getMonth() + 1).padStart(2, '0');
+      const anio = date.getFullYear();
+      return `${dia}/${mes}/${anio}`;
+    }
+
+    return String(fecha);
   }
 
   // Prepara la fecha en formato YYYY-MM-DD para que el input type="date" la reconozca al editar
@@ -288,7 +380,6 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   //================
   // BLOQUES DE EDICIÓN INDIVIDUAL
   //================
-
   activarEdicionOrigen(): void {
     this.valorOriginalOrigen = this.currentViajeData?.origen || '';
     this.origenCtrl.valorTexto = this.currentViajeData?.origen || '';
@@ -415,17 +506,6 @@ export class ResumenDinamicoComponent implements OnInit, OnDestroy {
   guardarFecha(): void {
     this.travelService.setViajeData({ ...this.currentViajeData });
     this.editandoFecha = false;
-  }
-
-  activarEdicionHora(): void {
-    this.valorOriginalHora = this.currentViajeData?.hora_salida || '';
-    this.editandoHora = true;
-  }
-
-  cancelarEdicionHora(): void {
-    this.currentViajeData.hora_salida = this.valorOriginalHora;
-    this.travelService.setViajeData({ ...this.currentViajeData });
-    this.editandoHora = false;
   }
 
   hayCambioHora(): boolean {

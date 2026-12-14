@@ -76,7 +76,10 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_ORIGEN' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_ORIGEN' | translate"
                         >
-                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-pencil"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                       @if (editandoOrigen) {
@@ -87,7 +90,10 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_SALIDA' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_SALIDA' | translate"
                         >
-                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-circle-xmark"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                     </div>
@@ -97,11 +103,22 @@
                 <!-- Destino -->
                 <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
                   <div class="d-flex align-items-center w-100 position-relative">
-                    <i class="fi fi-rr-spain-map me-1 flex-shrink-0" aria-hidden="true"></i>
-                    <strong id="label-destino" class="me-2 text-nowrap flex-shrink-0"> {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.DESTINO' | translate }}</strong>
+                    <i
+                      class="fi fi-rr-spain-map me-1 flex-shrink-0"
+                      aria-hidden="true"
+                    ></i>
+                    <strong
+                      id="label-destino"
+                      class="me-2 text-nowrap flex-shrink-0"
+                    >
+                      {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.DESTINO' | translate }}
+                    </strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoDestino) {
-                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                        <span
+                          class="text-truncate valor-localidad-fijo"
+                          aria-live="polite"
+                        >
                           {{ currentViajeData?.destino }}
                         </span>
                       }
@@ -137,7 +154,10 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_DESTINO' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_DESTINO' | translate"
                         >
-                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-pencil"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                       @if (editandoDestino) {
@@ -148,7 +168,10 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_DESTINO' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_DESTINO' | translate"
                         >
-                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-circle-xmark"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                     </div>
@@ -157,13 +180,22 @@
                 <!-- Coche Seleccionado -->
                 <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
                   <div class="d-flex align-items-center w-100 position-relative">
-                    <i class="fi fi-rr-car me-1 flex-shrink-0" aria-hidden="true"></i>
-                    <strong id="label-coche" class="me-2 text-nowrap flex-shrink-0">
+                    <i
+                      class="fi fi-rr-car me-1 flex-shrink-0"
+                      aria-hidden="true"
+                    ></i>
+                    <strong
+                      id="label-coche"
+                      class="me-2 text-nowrap flex-shrink-0"
+                    >
                       {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.COCHE_SELECCIONADO' | translate }}
                     </strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoCoche) {
-                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                        <span
+                          class="text-truncate valor-localidad-fijo"
+                          aria-live="polite"
+                        >
                           {{ currentViajeData?.coche?.marca }} {{ currentViajeData?.coche?.modelo }} {{ currentViajeData?.coche?.color }}
                         </span>
                       }
@@ -189,10 +221,13 @@
                           type="button"
                           class="icon-btn"
                           (click)="activarEdicionCoche()"
-                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_COCHE' | translate"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_COCHE' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_COCHE' | translate"
                         >
-                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-pencil"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                       @if (editandoCoche) {
@@ -203,7 +238,10 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_COCHE' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_COCHE' | translate"
                         >
-                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-circle-xmark"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                     </div>
@@ -213,15 +251,23 @@
             </div>
             <!-- Columna derecha -->
             <div class="col-md-6 col-12">
-              <ul class="list-unstyled">
+              <ul class="list-unstyled grupo-fecha-hora-movil">
                 <!-- Plazas Disponibles -->
                 <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
                   <div class="d-flex align-items-center w-100 position-relative">
                     <i class="fi fi-rs-users-alt me-1 flex-shrink-0"></i>
-                    <strong id="label-plazas" class="me-2 text-nowrap flex-shrink-0"> {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.PLAZAS_DISPONIBLES' | translate }}</strong>
+                    <strong
+                      id="label-plazas"
+                      class="me-2 text-nowrap flex-shrink-0"
+                    >
+                      {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.PLAZAS_DISPONIBLES' | translate }}
+                    </strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoPlazas) {
-                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                        <span
+                          class="text-truncate valor-localidad-fijo"
+                          aria-live="polite"
+                        >
                           {{ currentViajeData?.plazas }}
                         </span>
                       }
@@ -250,7 +296,10 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_PLAZAS' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_PLAZAS' | translate"
                         >
-                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-pencil"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                       @if (editandoPlazas) {
@@ -261,21 +310,36 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_PLAZAS' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_PLAZAS' | translate"
                         >
-                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-circle-xmark"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                     </div>
                   </div>
                 </li>
                 <!-- Fecha de Salida -->
-                <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
+                <li class="colours d-flex flex-column mb-3 position-relative fila-fecha-movil">
                   <div class="d-flex align-items-center w-100 position-relative">
-                    <i class="fi fi-rr-calendar me-1 flex-shrink-0" aria-hidden="true"></i>
-                    <strong id="label-fecha" class="me-2 text-nowrap flex-shrink-0"> {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.FECHA_IDA' | translate }}</strong>
+                    <i
+                      class="fi fi-rr-calendar me-1 flex-shrink-0"
+                      aria-hidden="true"
+                    ></i>
+                    <strong
+                      id="label-fecha"
+                      class="me-2 text-nowrap flex-shrink-0"
+                    >
+                      {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.FECHA_IDA' | translate }}
+                    </strong>
                     <div class="flex-grow-1 min-width-0 d-flex">
                       @if (!editandoFecha) {
-                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
-                          {{ getFormattedDate() }}
+                        <span
+                          class="text-truncate valor-localidad-fijo"
+                          aria-live="polite"
+                        >
+                          <span class="d-inline d-sm-none">{{ getFormattedDateMobile() }}</span>
+                          <span class="d-none d-sm-inline">{{ getFormattedDate() }}</span>
                         </span>
                       }
                       @if (editandoFecha) {
@@ -298,7 +362,10 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_FECHA_SALIDA' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_FECHA_SALIDA' | translate"
                         >
-                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-pencil"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                       @if (editandoFecha) {
@@ -306,37 +373,52 @@
                           type="button"
                           class="icon-btn text-dark"
                           (click)="cancelarEdicionFecha()"
-                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_FECHA_SALIDA' | translate"
+                          [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_FECHA_SALIDA' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_FECHA_SALIDA' | translate"
                         >
-                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-circle-xmark"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                     </div>
                   </div>
                 </li>
                 <!-- Hora de Salida -->
-                <li class="colours d-flex align-items-center justify-content-center flex-column mb-3">
+                <li class="colours d-flex flex-column mb-3 position-relative fila-hora-movil">
                   <div class="d-flex align-items-center w-100 position-relative">
-                    <i class="fi fi-rr-calendar-clock me-1 flex-shrink-0" aria-hidden="true"></i>
-                    <strong id="label-hora" class="me-2 text-nowrap flex-shrink-0"> {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.HORA_SALIDA' | translate }}</strong>
-                    <div class="flex-grow-1 min-width-0 d-flex">
+                    <i
+                      class="fi fi-rr-calendar-clock me-1 flex-shrink-0"
+                      aria-hidden="true"
+                    ></i>
+                    <strong
+                      id="label-hora"
+                      class="me-2 text-nowrap flex-shrink-0"
+                    >
+                      {{ 'NUEVOVIAJE.RESUMEN_DINAMICO.HORA_SALIDA' | translate }}
+                    </strong>
+
+                    <div class="flex-grow-1 min-width-0 d-flex align-items-center">
                       @if (!editandoHora) {
-                        <span class="text-truncate valor-localidad-fijo" aria-live="polite">
+                        <span
+                          class="text-truncate valor-localidad-fijo"
+                          aria-live="polite"
+                        >
                           {{ currentViajeData?.hora_salida }}
                         </span>
                       }
                       @if (editandoHora) {
-                        <input
-                          type="time"
-                          [(ngModel)]="currentViajeData.hora_salida"
-                          (ngModelChange)="onFieldChange(); guardarHora()"
-                          class="form-control selecthour mt-0 w-100"
-                          aria-labelledby="label-hora"
-                        />
+                        <span
+                          class="text-truncate valor-localidad-fijo text-muted"
+                          aria-live="polite"
+                        >
+                          {{ horaBorradorResumen || currentViajeData?.hora_salida }}
+                        </span>
                       }
                     </div>
-                    <div class="botones_editar ms-2 d-flex align-items-center">
+
+                    <div class="botones_editar ms-2 d-flex align-items-center flex-shrink-0">
                       @if (!editandoHora) {
                         <button
                           type="button"
@@ -345,7 +427,10 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_HORA_SALIDA' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.EDITAR_HORA_SALIDA' | translate"
                         >
-                          <i class="fi fi-rr-pencil" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-pencil"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                       @if (editandoHora) {
@@ -356,11 +441,48 @@
                           [attr.aria-label]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_HORA_SALIDA' | translate"
                           [attr.title]="'NUEVOVIAJE.RESUMEN_DINAMICO.CANCELAR_EDICION_HORA_SALIDA' | translate"
                         >
-                          <i class="fi fi-rr-circle-xmark" aria-hidden="true"></i>
+                          <i
+                            class="fi fi-rr-circle-xmark"
+                            aria-hidden="true"
+                          ></i>
                         </button>
                       }
                     </div>
                   </div>
+
+                  @if (editandoHora) {
+                    <div class="inline-time-picker-box inline-time-picker-floating">
+                      <ion-datetime
+                        #resumenTimePicker
+                        id="resumenTimePicker"
+                        presentation="time"
+                        hour-cycle="h23"
+                        locale="es-ES"
+                        minuteValues="0,15,30,45"
+                        [value]="horaResumenIso"
+                        (ionChange)="onHoraResumenChange($event)"
+                        class="custom-datetime"
+                        aria-labelledby="label-hora"
+                      ></ion-datetime>
+
+                      <div class="d-flex justify-content-center gap-2 mt-3 w-100">
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-secondary"
+                          (click)="cancelarEdicionHora()"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn_bg"
+                          (click)="confirmarEdicionHora()"
+                        >
+                          Listo
+                        </button>
+                      </div>
+                    </div>
+                  }
                 </li>
               </ul>
             </div>

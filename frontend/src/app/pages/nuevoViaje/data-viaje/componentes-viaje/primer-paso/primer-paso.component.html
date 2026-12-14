@@ -33,58 +33,108 @@
         <h2 class="d-flex justify-content-center section-title">{{ 'NUEVOVIAJE.PRIMER_PASO.HORA_SALIDA' | translate }}</h2>
         <div class="contenedor_hora">
           @if (isDesktop) {
-            <div class="w-100">
-              <mat-form-field
-                appearance="fill"
-                class="custom-time-field w-100"
-              >
-                <mat-label>{{ 'NUEVOVIAJE.PRIMER_PASO.SELECCIONA_HORA' | translate }}</mat-label>
-                <input
-                  matInput
-                  [(ngModel)]="hora_seleccionada"
-                  [matTimepicker]="minutesPicker"
-                  (ngModelChange)="onTimeChange($event)"
-                />
-                <mat-timepicker-toggle
-                  matIconSuffix
-                  [for]="minutesPicker"
-                />
-                <mat-timepicker
-                  interval="15min"
-                  #minutesPicker
-                />
-              </mat-form-field>
+            <div class="w-100 d-flex flex-column align-items-center my-2">
+              @if (!mostrarSelectorHora) {
+                <button
+                  type="button"
+                  class="time-picker-mobile-btn"
+                  [attr.aria-label]="'NUEVOVIAJE.PRIMER_PASO.SELECCIONA_HORA' | translate"
+                  [attr.aria-expanded]="mostrarSelectorHora"
+                  (click)="abrirEdicionHora()"
+                >
+                  <span class="time-picker-badge">{{ getTime() }}</span>
+                  <i
+                    class="fi fi-rr-clock ms-2"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              }
+
+              @if (mostrarSelectorHora) {
+                <div class="inline-time-picker-box mt-2">
+                  <ion-datetime
+                    #inlineTimePicker
+                    id="timePickerDesktop"
+                    presentation="time"
+                    hour-cycle="h23"
+                    locale="es-ES"
+                    minuteValues="0,15,30,45"
+                    [value]="horaIsoParaDatetime"
+                    (ionChange)="onTimeChange($event)"
+                    class="custom-datetime"
+                  ></ion-datetime>
+
+                  <div class="d-flex justify-content-center gap-2 mt-3 w-100">
+                    <button
+                      type="button"
+                      class="btn"
+                      (click)="cancelarEdicionHora()"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn_bg"
+                      (click)="confirmarEdicionHora()"
+                    >
+                      Listo
+                    </button>
+                  </div>
+                </div>
+              }
             </div>
           }
 
           @if (!isDesktop) {
-            <div class="w-100 text-center">
-              <ion-item
-                lines="none"
-                class="time-button-item"
-              >
-                <ion-datetime-button
-                  datetime="timePicker"
+            <div class="w-100 d-flex flex-column align-items-center my-2">
+              @if (!mostrarSelectorHora) {
+                <button
+                  type="button"
+                  class="time-picker-mobile-btn"
                   [attr.aria-label]="'NUEVOVIAJE.PRIMER_PASO.SELECCIONA_HORA' | translate"
-                ></ion-datetime-button>
-                <ion-modal
-                  [keepContentsMounted]="true"
-                  mode="ios"
-                  class="custom-modal-time"
+                  [attr.aria-expanded]="mostrarSelectorHora"
+                  (click)="abrirEdicionHora()"
                 >
-                  <ng-template>
-                    <ion-content>
-                      <ion-datetime
-                        id="timePicker"
-                        presentation="time"
-                        minuteValues="0,15,30,45"
-                        (ionChange)="onTimeChange($event)"
-                        class="custom-datetime"
-                      ></ion-datetime>
-                    </ion-content>
-                  </ng-template>
-                </ion-modal>
-              </ion-item>
+                  <span class="time-picker-badge">{{ getTime() }}</span>
+                  <i
+                    class="fi fi-rr-clock ms-2"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              }
+
+              @if (mostrarSelectorHora) {
+                <div class="inline-time-picker-box mt-2">
+                  <ion-datetime
+                    #timePickerMobile
+                    id="timePicker"
+                    presentation="time"
+                    hour-cycle="h23"
+                    locale="es-ES"
+                    minuteValues="0,15,30,45"
+                    [value]="horaIsoParaDatetime"
+                    (ionChange)="onTimeChange($event)"
+                    class="custom-datetime"
+                  ></ion-datetime>
+
+                  <div class="d-flex justify-content-center gap-2 mt-3 w-100">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-secondary"
+                      (click)="cancelarEdicionHora()"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn_bg"
+                      (click)="confirmarEdicionHora()"
+                    >
+                      Listo
+                    </button>
+                  </div>
+                </div>
+              }
             </div>
           }
         </div>
@@ -101,12 +151,7 @@
             {{ 'NUEVOVIAJE.PRIMER_PASO.ERROR_HORA_MINIMA' | translate }}
           </p>
         }
-        @if (!invalid_date) {
-          <p class="d-flex justify-content-center time-feedback mt-2">
-            {{ 'NUEVOVIAJE.PRIMER_PASO.HORA_SELECCIONADA' | translate }}
-            <strong>{{ getTime() }}</strong>
-          </p>
-        }
+
       </div>
     </ion-col>
 
@@ -156,12 +201,16 @@
         <!-- Modo de reserva -->
         <div class="contenedor_inputs mt-4">
           <h2 class="d-flex justify-content-center section-title">{{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.TITULO' | translate }}</h2>
+          <!-- Modo de reserva sin <h2> dentro de items y con manejo limpio de selección -->
           <ion-list
             class="custom-goguay-list"
             lines="none"
           >
-            <ion-radio-group [value]="reservaAutomatica">
-              <!-- Opcion manual -->
+            <ion-radio-group
+              [value]="reservaAutomatica"
+              (ionChange)="seleccionarTipoReserva($event.detail.value)"
+            >
+              <!-- Opción manual -->
               <ion-item
                 (click)="seleccionarTipoReserva(false)"
                 class="goguay-list-item py-1"
@@ -171,14 +220,25 @@
                   slot="end"
                   [value]="false"
                   mode="ios"
+                  aria-labelledby="titulo-reserva-manual desc-reserva-manual"
                 ></ion-radio>
                 <ion-label class="ms-2">
-                  <h2 class="fw-bold mb-0">{{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.ACEPTACION_MANUAL_TITULO' | translate }}</h2>
-                  <p class="text-muted small mb-0">{{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.ACEPTACION_MANUAL_DESCRIPCION' | translate }}</p>
+                  <span
+                    id="titulo-reserva-manual"
+                    class="fw-bold d-block mb-0"
+                  >
+                    {{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.ACEPTACION_MANUAL_TITULO' | translate }}
+                  </span>
+                  <span
+                    id="desc-reserva-manual"
+                    class="text-muted small d-block mb-0"
+                  >
+                    {{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.ACEPTACION_MANUAL_DESCRIPCION' | translate }}
+                  </span>
                 </ion-label>
               </ion-item>
 
-              <!-- Opción Automática -->
+              <!-- Opción automática -->
               <ion-item
                 (click)="seleccionarTipoReserva(true)"
                 class="goguay-list-item py-1 mt-2"
@@ -188,10 +248,21 @@
                   slot="end"
                   [value]="true"
                   mode="ios"
+                  aria-labelledby="titulo-reserva-auto desc-reserva-auto"
                 ></ion-radio>
                 <ion-label class="ms-2">
-                  <h2 class="fw-bold mb-0">{{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.ACEPTACION_AUTO_TITULO' | translate }}</h2>
-                  <p class="text-muted small mb-0">{{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.ACEPTACION_AUTO_DESCRIPCION' | translate }}</p>
+                  <span
+                    id="titulo-reserva-auto"
+                    class="fw-bold d-block mb-0"
+                  >
+                    {{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.ACEPTACION_AUTO_TITULO' | translate }}
+                  </span>
+                  <span
+                    id="desc-reserva-auto"
+                    class="text-muted small d-block mb-0"
+                  >
+                    {{ 'NUEVOVIAJE.PRIMER_PASO.MODO_RESERVA.ACEPTACION_AUTO_DESCRIPCION' | translate }}
+                  </span>
                 </ion-label>
               </ion-item>
             </ion-radio-group>

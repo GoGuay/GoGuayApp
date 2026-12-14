@@ -1,13 +1,28 @@
-import { ChangeDetectorRef, Component, ElementRef, HostListener, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, inject, OnInit, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import {Platform, IonGrid, IonRow, IonCol, IonItem, IonDatetimeButton, IonModal, IonContent, IonDatetime, IonList, IonRadioGroup, IonRadio, IonLabel } from '@ionic/angular/standalone';
+import {
+  Platform,
+  IonGrid,
+  IonRow,
+  IonCol,
+  IonItem,
+  IonDatetimeButton,
+  IonModal,
+  IonContent,
+  IonDatetime,
+  IonList,
+  IonRadioGroup,
+  IonRadio,
+  IonLabel,
+  IonButton,
+} from '@ionic/angular/standalone';
 import { FormControl, FormsModule } from '@angular/forms';
 import { LOCALE_ID } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { DateAdapter, MAT_DATE_LOCALE } from '@angular/material/core';
-import { MatTimepickerModule } from '@angular/material/timepicker';
+import { MatTimepickerModule, MatTimepicker } from '@angular/material/timepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -24,7 +39,20 @@ registerLocaleData(localeEs);
 @Component({
   selector: 'app-primer-paso',
   standalone: true,
-  imports: [IonLabel, IonRadio, IonRadioGroup, IonList, IonDatetime, IonContent, IonModal, IonDatetimeButton, IonItem, IonCol, IonRow, IonGrid,
+  imports: [
+    IonButton,
+    IonLabel,
+    IonRadio,
+    IonRadioGroup,
+    IonList,
+    IonDatetime,
+    IonContent,
+    IonModal,
+    IonDatetimeButton,
+    IonItem,
+    IonCol,
+    IonRow,
+    IonGrid,
     MatCardModule,
     MatDatepickerModule,
     FormsModule,
@@ -45,6 +73,9 @@ registerLocaleData(localeEs);
   styleUrls: ['./primer-paso.component.scss'],
 })
 export class PrimerPasoComponent implements OnInit {
+  @ViewChild('timeModal') timeModal?: IonModal;
+  @ViewChild('inlineTimePicker') inlineTimePicker?: IonDatetime;
+  @ViewChild('minutesPicker') minutesPicker?: MatTimepicker<Date>;
   userData: any = { usuario: { vehiculos: [] } };
   isOpen: boolean = false;
 
@@ -53,6 +84,9 @@ export class PrimerPasoComponent implements OnInit {
   fecha_seleccionada: string | null = null;
   hora_seleccionada: Date | null = null;
   horaMinimaPermitida: Date | null = null;
+  mostrarSelectorHora: boolean = false;
+  private horaPreviaEdicion: Date | null = null;
+  private invalidDatePrevia: boolean = false;
 
   origen: string = '';
   destino: string = '';
@@ -151,28 +185,99 @@ export class PrimerPasoComponent implements OnInit {
     this.reservaAutomatica = viajeData.reserva_automatica ?? false;
     this.cocheSeleccionado = viajeData.coche || null;
 
-    this.travelService.viajeData$.pipe(takeUntil(this.destroy$)).subscribe((viajeActualizado) => {
-      if (viajeActualizado) {
-        if (viajeActualizado.plazas !== undefined && viajeActualizado.plazas !== this.plazas) {
-          this.plazas = viajeActualizado.plazas;
-        }
+this.travelService.viajeData$.pipe(takeUntil(this.destroy$)).subscribe((viajeActualizado) => {
+  if (viajeActualizado) {
+    if (viajeActualizado.plazas !== undefined && viajeActualizado.plazas !== this.plazas) {
+      this.plazas = viajeActualizado.plazas;
+    }
 
-        if (viajeActualizado.fecha_salida && viajeActualizado.fecha_salida !== this.fecha_seleccionada) {
-          this.fecha_seleccionada = viajeActualizado.fecha_salida;
-          this.calcularHoraMinima();
-        }
+    if (viajeActualizado.fecha_salida && viajeActualizado.fecha_salida !== this.fecha_seleccionada) {
+      this.fecha_seleccionada = viajeActualizado.fecha_salida;
+      this.calcularHoraMinima();
+    }
 
-        if (viajeActualizado.coche !== undefined){
-          this.cocheSeleccionado = viajeActualizado.coche
-        }
+    if (
+      viajeActualizado.hora_salida &&
+      typeof viajeActualizado.hora_salida === 'string' &&
+      viajeActualizado.hora_salida.includes(':') &&
+      !this.mostrarSelectorHora
+    ) {
+      const [horasStr, minutosStr] = viajeActualizado.hora_salida.split(':');
+      const horas = Number(horasStr);
+      const minutos = Number(minutosStr);
 
-        this.cdr.detectChanges();
+      const horaActualStr = this.hora_seleccionada
+        ? `${String(this.hora_seleccionada.getHours()).padStart(2, '0')}:${String(this.hora_seleccionada.getMinutes()).padStart(2, '0')}`
+        : '';
+
+      if (!isNaN(horas) && !isNaN(minutos) && viajeActualizado.hora_salida !== horaActualStr) {
+        const nuevaHora = new Date();
+        nuevaHora.setHours(horas, minutos, 0, 0);
+        this.hora_seleccionada = nuevaHora;
+        this.invalid_date = !this.validarHoraContraFechaActual(horas, minutos);
       }
-    });
+    }
+
+    if (viajeActualizado.coche !== undefined) {
+      this.cocheSeleccionado = viajeActualizado.coche;
+    }
+
+    this.cdr.detectChanges();
+  }
+});
   }
 
   ionViewWillEnter() {
     this.cargarDatosUsuarioActuales();
+  }
+
+  toggleSelectorHora() {
+    this.mostrarSelectorHora = !this.mostrarSelectorHora;
+    this.cdr.detectChanges();
+  }
+
+abrirEdicionHora() {
+  this.horaPreviaEdicion = this.hora_seleccionada
+    ? new Date(this.hora_seleccionada.getTime())
+    : null;
+  this.invalidDatePrevia = this.invalid_date;
+  this.mostrarSelectorHora = true;
+  this.cdr.detectChanges();
+
+  if (this.isDesktop) {
+    setTimeout(() => {
+      this.minutesPicker?.open();
+    }, 0);
+  }
+}
+
+  confirmarEdicionHora() {
+    if (!this.isDesktop && this.inlineTimePicker?.value) {
+      this.onTimeChange(this.inlineTimePicker.value);
+    } else if (this.hora_seleccionada) {
+      this.onTimeChange(this.hora_seleccionada);
+    }
+
+    this.horaPreviaEdicion = null;
+    this.mostrarSelectorHora = false;
+    this.cdr.detectChanges();
+  }
+
+  cancelarEdicionHora() {
+    this.hora_seleccionada = this.horaPreviaEdicion ? new Date(this.horaPreviaEdicion.getTime()) : null;
+    this.invalid_date = this.invalidDatePrevia;
+
+    if (this.hora_seleccionada && !isNaN(this.hora_seleccionada.getTime())) {
+      const hh = String(this.hora_seleccionada.getHours()).padStart(2, '0');
+      const mm = String(this.hora_seleccionada.getMinutes()).padStart(2, '0');
+      this.guardaDatosDelViajeEnServicio('hora_salida', `${hh}:${mm}`);
+    } else {
+      this.guardaDatosDelViajeEnServicio('hora_salida', '');
+    }
+
+    this.horaPreviaEdicion = null;
+    this.mostrarSelectorHora = false;
+    this.cdr.detectChanges();
   }
 
   cargarDatosUsuarioActuales() {
@@ -298,124 +403,86 @@ export class PrimerPasoComponent implements OnInit {
     } else if (event instanceof Date) {
       this.fecha_seleccionada = event.toISOString();
     }
+
     this.guardaDatosDelViajeEnServicio('fecha_salida', this.fecha_seleccionada);
     this.calcularHoraMinima();
 
-    const fechaViaje = this.fecha_seleccionada ? new Date(this.fecha_seleccionada).toDateString() : '';
-    const fechaHoy = new Date().toDateString();
+    this.establecerHoraSegunFecha();
 
-    if (fechaViaje === fechaHoy) {
-      this.establecerHoraSegunFecha();
-    } else {
-      if (this.hora_seleccionada && this.horaMinimaPermitida) {
-        const horas = this.hora_seleccionada.getHours();
-        const minutos = this.hora_seleccionada.getMinutes();
-        const propuesta = new Date();
-        propuesta.setHours(horas, minutos, 0, 0);
-
-        if (propuesta < this.horaMinimaPermitida) {
-          this.establecerHoraSegunFecha();
-        } else {
-          this.validarHoraSeleccionadaConContexto();
-        }
-      } else {
-        this.establecerHoraSegunFecha();
-      }
-    }
     this.cdr.detectChanges();
   }
 
   onTimeChange(event: any) {
-    if (!event) return;
+    const parsed = this.parsearHora(event);
 
-    let timeValue: Date;
-
-    if (event instanceof Date) {
-      timeValue = event;
-    } else if (event.detail && event.detail.value) {
-      timeValue = new Date(event.detail.value);
-    } else {
-      timeValue = new Date(event);
-    }
-
-    if (isNaN(timeValue.getTime())) {
+    if (!parsed) {
       this.invalid_date = true;
-      this.hora_seleccionada = null;
       this.guardaDatosDelViajeEnServicio('hora_salida', '');
+      this.cdr.detectChanges();
       return;
     }
 
-    const horasSeleccionadas = timeValue.getHours();
-    const minutosSeleccionados = timeValue.getMinutes();
+    const { horas, minutos } = parsed;
+    const esValida = this.validarHoraContraFechaActual(horas, minutos);
 
-    if (this.fecha_seleccionada) {
-      const fechaViaje = new Date(this.fecha_seleccionada).toDateString();
-      const fechaHoy = new Date().toDateString();
-
-      if (fechaViaje === fechaHoy) {
-        const ahora = new Date();
-        const horaPropuesta = new Date();
-        horaPropuesta.setHours(horasSeleccionadas, minutosSeleccionados, 0, 0);
-
-        const limiteMinimo = new Date(ahora.getTime() + 60 * 60 * 1000);
-
-        if (horaPropuesta < limiteMinimo) {
-          this.invalid_date = true;
-          this.hora_seleccionada = null;
-          this.guardaDatosDelViajeEnServicio('hora_salida', '');
-          return;
-        }
-      }
+    if (!esValida) {
+      this.invalid_date = true;
+      this.guardaDatosDelViajeEnServicio('hora_salida', '');
+      this.cdr.detectChanges();
+      return;
     }
-    this.invalid_date = false;
-    const horasString = String(horasSeleccionadas).padStart(2, '0');
-    const minutosString = String(minutosSeleccionados).padStart(2, '0');
 
+    this.invalid_date = false;
     const nuevaHoraDate = new Date();
-    nuevaHoraDate.setHours(Number(horasString), Number(minutosString), 0, 0);
+    nuevaHoraDate.setHours(horas, minutos, 0, 0);
     this.hora_seleccionada = nuevaHoraDate;
-    const horaFormateada = `${horasString}:${minutosString}`;
+
+    const horaFormateada = `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}`;
     this.guardaDatosDelViajeEnServicio('hora_salida', horaFormateada);
+    this.cdr.detectChanges();
   }
 
   establecerHoraSegunFecha() {
     if (!this.fecha_seleccionada) return;
 
-    const fechaViaje = new Date(this.fecha_seleccionada).toDateString();
-    const fechaHoy = new Date().toDateString();
-    const horaBase = new Date();
+    let horaBase: Date;
 
-    if (fechaViaje === fechaHoy) {
-      horaBase.setTime(horaBase.getTime() + 60 * 60 * 1000);
+    if (this.esMismaFechaQueHoy(this.fecha_seleccionada)) {
+      horaBase = this.obtenerHoraActualMasUnaHora();
     } else {
+      horaBase = new Date();
       horaBase.setHours(8, 0, 0, 0);
     }
+
     this.hora_seleccionada = horaBase;
     this.invalid_date = false;
     this.calcularHoraMinima();
 
     const horasStr = String(horaBase.getHours()).padStart(2, '0');
     const minutosStr = String(horaBase.getMinutes()).padStart(2, '0');
-
-    const actual = this.travelService.getViajeData()?.hora_salida;
     const nuevoFormato = `${horasStr}:${minutosStr}`;
-    if (actual !== nuevoFormato) {
-      this.guardaDatosDelViajeEnServicio('hora_salida', nuevoFormato);
-    }
+
+    this.guardaDatosDelViajeEnServicio('hora_salida', nuevoFormato);
   }
 
   private validarHoraSeleccionadaConContexto() {
-    if (!this.hora_seleccionada || !this.horaMinimaPermitida) {
+    if (!this.hora_seleccionada) {
       this.invalid_date = false;
       return;
     }
 
-    const horas = this.hora_seleccionada.getHours();
-    const minutos = this.hora_seleccionada.getMinutes();
-    const propuesta = new Date();
-    propuesta.setHours(horas, minutos, 0, 0);
+    const fechaHora = new Date(this.hora_seleccionada);
+    if (isNaN(fechaHora.getTime())) {
+      this.invalid_date = true;
+      this.hora_seleccionada = null;
+      this.guardaDatosDelViajeEnServicio('hora_salida', '');
+      return;
+    }
 
-    if (propuesta < this.horaMinimaPermitida) {
+    const horas = fechaHora.getHours();
+    const minutos = fechaHora.getMinutes();
+
+    if (!this.validarHoraContraFechaActual(horas, minutos)) {
       this.invalid_date = true;
       this.hora_seleccionada = null;
       this.guardaDatosDelViajeEnServicio('hora_salida', '');
@@ -424,7 +491,7 @@ export class PrimerPasoComponent implements OnInit {
       const horasStr = String(horas).padStart(2, '0');
       const minutosStr = String(minutos).padStart(2, '0');
       const horaFormateada = `${horasStr}:${minutosStr}`;
-      this.guardaDatosDelViajeEnServicio('hora_salida', this.hora_seleccionada);
+      this.guardaDatosDelViajeEnServicio('hora_salida', horaFormateada);
     }
   }
 
@@ -495,5 +562,98 @@ export class PrimerPasoComponent implements OnInit {
 
     this.travelService.setViajeData(viajeData);
     this.cdr.detectChanges();
+  }
+
+  private obtenerHoraActualMasUnaHora(): Date {
+    const ahora = new Date();
+    return new Date(ahora.getTime() + 60 * 60 * 1000);
+  }
+
+  private parsearHora(event: any): { horas: number; minutos: number } | null {
+    const raw = event?.detail?.value ?? event?.value ?? event;
+    if (!raw) return null;
+
+    if (raw instanceof Date) {
+      if (isNaN(raw.getTime())) return null;
+      return { horas: raw.getHours(), minutos: raw.getMinutes() };
+    }
+
+    if (typeof raw === 'string') {
+      const texto = raw.trim();
+
+      const match24 = texto.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+      if (match24) {
+        const horas = Number(match24[1]);
+        const minutos = Number(match24[2]);
+        if (horas >= 0 && horas <= 23 && minutos >= 0 && minutos <= 59) {
+          return { horas, minutos };
+        }
+        return null;
+      }
+      const match12 = texto.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (match12) {
+        let horas = Number(match12[1]);
+        const minutos = Number(match12[2]);
+        const periodo = match12[3].toUpperCase();
+        if (periodo === 'PM' && horas < 12) horas += 12;
+        if (periodo === 'AM' && horas === 12) horas = 0;
+        if (horas >= 0 && horas <= 23 && minutos >= 0 && minutos <= 59) {
+          return { horas, minutos };
+        }
+        return null;
+      }
+
+      const fechaIso = new Date(texto);
+      if (!isNaN(fechaIso.getTime())) {
+        return { horas: fechaIso.getHours(), minutos: fechaIso.getMinutes() };
+      }
+    }
+
+    return null;
+  }
+
+  abrirSelectorHora() {
+    this.timeModal?.present();
+  }
+
+  get horaIsoParaDatetime(): string {
+    const fechaBase = this.fecha_seleccionada ? new Date(this.fecha_seleccionada) : new Date();
+
+    const horaRef =
+      this.hora_seleccionada && !isNaN(new Date(this.hora_seleccionada).getTime())
+        ? new Date(this.hora_seleccionada)
+        : new Date(Date.now() + 60 * 60 * 1000);
+
+    const yyyy = fechaBase.getFullYear();
+    const mm = String(fechaBase.getMonth() + 1).padStart(2, '0');
+    const dd = String(fechaBase.getDate()).padStart(2, '0');
+    const hh = String(horaRef.getHours()).padStart(2, '0');
+    const min = String(horaRef.getMinutes()).padStart(2, '0');
+
+    return `${yyyy}-${mm}-${dd}T${hh}:${min}:00`;
+  }
+
+  private esMismaFechaQueHoy(fechaStr: string | null): boolean {
+    if (!fechaStr) return false;
+    const fechaViaje = new Date(fechaStr);
+    if (isNaN(fechaViaje.getTime())) return false;
+
+    const hoy = new Date();
+    return (
+      fechaViaje.getFullYear() === hoy.getFullYear() && fechaViaje.getMonth() === hoy.getMonth() && fechaViaje.getDate() === hoy.getDate()
+    );
+  }
+
+  private validarHoraContraFechaActual(horas: number, minutos: number): boolean {
+    if (!this.esMismaFechaQueHoy(this.fecha_seleccionada)) {
+      return true;
+    }
+
+    const ahora = new Date();
+    const limiteMinimo = new Date(ahora.getTime() + 60 * 60 * 1000);
+
+    const horaPropuesta = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), horas, minutos, 0, 0);
+
+    return horaPropuesta >= limiteMinimo;
   }
 }

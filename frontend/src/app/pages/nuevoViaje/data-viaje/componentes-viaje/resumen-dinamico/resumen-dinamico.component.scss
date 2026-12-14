@@ -28,6 +28,90 @@
   }
 }
 
+ion-datetime.custom-datetime {
+  // Fondo general del componente datetime
+  --background: #ffffff;
+
+  // Color de acento (suele aplicar a elementos activos/resaltados según el tema de Ionic)
+  --ion-color-primary: #d99b52;
+  --ion-color-primary-rgb: 217, 155, 82;
+
+  // Altura compacta para que no ocupe demasiado espacio vertical
+  height: 135px;
+  min-height: 135px;
+  max-height: 135px;
+  font-size: 0.8rem;
+}
+
+// Números de la rueda (no seleccionados): acordes al texto secundario del resumen
+::ng-deep ion-datetime.custom-datetime::part(wheel-item),
+::ng-deep ion-datetime.custom-datetime .picker-item,
+::ng-deep ion-datetime.custom-datetime .wheel-item {
+  font-size: 0.78rem !important;
+}
+
+// Elemento activo / seleccionado en las ruedas de hora y minutos
+::ng-deep ion-datetime.custom-datetime::part(wheel-item active),
+::ng-deep ion-datetime.custom-datetime .picker-item.picker-item-selected {
+  color: #A758E8;
+  font-weight: 700;
+  font-size: 0.92rem !important;
+}
+
+// Fondo de la columna activa o del recuadro central de selección
+::ng-deep ion-datetime.custom-datetime .picker-col-active,
+::ng-deep ion-datetime.custom-datetime .wheel-column--active {
+  background: rgba(93, 223, 32, 0.12);
+  border-radius: 10px;
+}
+
+.time-picker-mobile-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+
+  .time-picker-badge {
+    background-color: #f8f8f8;
+    color: #1d832e;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 8px 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.inline-time-picker-box {
+  position: absolute;
+  top: calc(100% - 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 190px;
+  max-width: 190px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 1050;
+
+  ion-datetime.custom-datetime {
+    width: 100%;
+    max-width: 174px;
+    min-width: 0;
+  }
+
+  .btn {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.72rem;
+  }
+}
+
 .white-header {
   background-color: #e9edd5 !important;
   color: black !important;
@@ -49,6 +133,7 @@ div[slot="content"] {
 }
 
 .colours {
+  position: relative;
   color: black;
   height: 68px;
   min-height: 68px;
@@ -190,14 +275,6 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
   }
 }
 
-
-
-
-
-
-
-
-
 .input-viaje {
   display: block;
   width: 60%;
@@ -216,15 +293,9 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
   width: 50%;
 }
 
-
-
 .selectPlaces {
   width: 20%;
 }
-
-
-
-
 
 .custom-dropdown {
   margin-left: 0 !important;
@@ -295,6 +366,14 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
 
 
 @media (max-width: 768px) {
+  app-selector-general ::ng-deep ul li,
+  app-selector-general ::ng-deep ul li *,
+  app-selector-general ::ng-deep .dropdown-menu *,
+  app-selector-general ::ng-deep [class*="opcion"] *,
+  app-selector-general ::ng-deep [class*="option"] * {
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+  }
   #resumen_viaje,
   #resumen_viaje .resumen-container,
   #resumen_viaje .resumen-content,
@@ -307,18 +386,20 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
   }
 
   #resumen_viaje {
-    margin-left: 5px;
-    margin-right: 5px;
-    margin-bottom: 20px !important;
-    padding: 10px;
+    margin: 0 5px 20px 5px !important;
+    padding: 0 !important;
   }
+
+  .list-unstyled li.colours {
+    margin-bottom: 4px !important;
+  }
+
   .colours > .d-flex {
     flex-wrap: wrap !important;
     align-items: center !important;
-    row-gap: 6px;
+    row-gap: 2px;
   }
 
-  /* 1ª línea: icono + label juntos ocupando el 100% de la fila */
   .colours > .d-flex > i.fi {
     flex: 0 0 18px !important;
     width: 18px !important;
@@ -334,20 +415,37 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
+    font-size: 0.7rem;
   }
 
-  /* 2ª línea: input/valor + botón de editar/cancelar juntos debajo */
   .colours .flex-grow-1 {
-    flex: 0 0 calc(100% - 38px) !important;
+    flex: 1 1 calc(100% - 38px) !important;
     width: calc(100% - 38px) !important;
     max-width: calc(100% - 38px) !important;
     min-width: 0 !important;
   }
 
-  .colours .flex-grow-1 > div {
+  .colours .flex-grow-1 > div,
+  .colours app-selector-general {
+    display: block !important;
     width: 100% !important;
-    min-width: 0 !important;
     max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .valor-localidad-fijo {
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+
+  app-selector-general ::ng-deep input,
+  app-selector-general ::ng-deep .select-container,
+  app-selector-general ::ng-deep .input-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
   }
 
   .colours .botones_editar {
@@ -355,8 +453,119 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
     width: 32px !important;
     margin-left: 6px !important;
   }
+
+  .grupo-fecha-hora-movil {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    column-gap: 8px !important;
+  }
+
+  .grupo-fecha-hora-movil > li.colours:not(.fila-fecha-movil):not(.fila-hora-movil) {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+.grupo-fecha-hora-movil > li.fila-fecha-movil {
+    flex: 0 0 60% !important;
+    max-width: 60% !important;
+    width: 60% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .grupo-fecha-hora-movil > li.fila-hora-movil {
+    flex: 0 0 calc(40% - 8px) !important;
+    max-width: calc(40% - 8px) !important;
+    width: calc(40% - 8px) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 6px !important;
+  }
+
+
+
+  .fila-fecha-movil .flex-grow-1,
+  .fila-hora-movil .flex-grow-1 {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  .fila-fecha-movil .valor-localidad-fijo,
+  .fila-hora-movil .valor-localidad-fijo {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding: 0 6px !important;
+    font-size: 0.72rem !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    white-space: nowrap !important;
+  }
+
+  .fila-fecha-movil .botones_editar,
+  .fila-hora-movil .botones_editar {
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    margin-left: 4px !important;
+  }
+
+  .fila-fecha-movil .botones_editar button,
+  .fila-hora-movil .botones_editar button,
+  .fila-fecha-movil .botones_editar .icon-btn,
+  .fila-hora-movil .botones_editar .icon-btn {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* Editor flotante de fecha debajo de la fila */
+  .fila-fecha-movil .inline-date-picker-box {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 8px 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    z-index: 1050;
+    min-width: 175px;
+
+    input[type="date"] {
+      width: 100% !important;
+      height: 34px !important;
+      font-size: 0.85rem !important;
+      padding: 4px 8px !important;
+      border-radius: 12px !important;
+      box-shadow: none !important;
+    }
+  }
+
+  /* Selector flotante de hora compacto */
+  .inline-time-picker-box {
+    width: 130px;
+    max-width: 130px;
+
+    ion-datetime.custom-datetime {
+      width: 100%;
+      max-width: 130px;
+      min-width: 0;
+    }
+
+    .btn {
+      padding: 0.2rem 0.45rem;
+      font-size: 0.62rem;
+    }
+  }
 }
+
 @media (max-width: 992px) {
+
+
   .line {
     border-right: 2px dashed rgba(224, 166, 103, 0.4) !important;
   }
@@ -378,6 +587,7 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
 }
 
 @media (min-width: 768px) {
+
   .resumen-container,
   .resumen-content,
   #resumen_viaje,
@@ -401,11 +611,11 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
     min-width: 0 !important;
   }
 
-  #resumen_viaje .row > .col-md-6:first-child {
+  #resumen_viaje .row>.col-md-6:first-child {
     padding-right: 14px !important;
   }
 
-  #resumen_viaje .row > .col-md-6:last-child {
+  #resumen_viaje .row>.col-md-6:last-child {
     padding-left: 14px !important;
   }
 
@@ -452,7 +662,8 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
   .selecthour {
     width: 90%;
   }
-#resumen_viaje app-selector-general ::ng-deep input,
+
+  #resumen_viaje app-selector-general ::ng-deep input,
   #resumen_viaje app-selector-general ::ng-deep span,
   #resumen_viaje app-selector-general ::ng-deep button,
   #resumen_viaje app-selector-general ::ng-deep div {
@@ -462,6 +673,17 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
 }
 
 @media (max-width: 576px) {
+.fila-fecha-movil strong[id^="label-"],
+  .fila-hora-movil strong[id^="label-"] {
+    font-size: 0.68rem !important;
+  }
+
+  .fila-fecha-movil .valor-localidad-fijo,
+  .fila-hora-movil .valor-localidad-fijo {
+    font-size: 0.68rem !important;
+    padding: 0 5px !important;
+  }
+
   .selecthour {
     width: 90% !important;
     border-radius: 35px;
