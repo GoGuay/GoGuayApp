@@ -18,19 +18,6 @@
 
 .resumen-container {
   margin-top: 15px;
-
-  .btn-toggle-resumen {
-    width: 100%;
-    border-radius: 20px;
-    background-color: #f8f9fa;
-    color: black;
-    border: 1px solid var(--ion-color-primary);
-
-    i {
-      margin-right: 8px;
-      vertical-align: middle;
-    }
-  }
 }
 
 ion-datetime.custom-datetime {
@@ -70,25 +57,6 @@ ion-datetime.custom-datetime {
   border-radius: 10px;
 }
 
-.time-picker-mobile-btn {
-  background: transparent;
-  border: none;
-  padding: 6px 12px;
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-
-  .time-picker-badge {
-    background-color: #f8f8f8;
-    color: #1d832e;
-    font-weight: 600;
-    font-size: 0.75rem;
-    padding: 8px 14px;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  }
-}
-
 .inline-time-picker-box {
   position: absolute;
   top: calc(100% - 28px);
@@ -117,13 +85,6 @@ ion-datetime.custom-datetime {
   }
 }
 
-.white-header {
-  background-color: #e9edd5 !important;
-  color: black !important;
-  --background: #e9edd5;
-  --ion-text-color: black !important;
-}
-
 div[slot="content"] {
   background-color: #e9edd5 !important;
 }
@@ -148,7 +109,6 @@ div[slot="content"] {
   ELEMENTOS DE CADA FILA (VALOR FIJO / INPUTS DE EDICIÓN)
    ========================================================================== */
 
-
 .valor-localidad-fijo {
   display: flex !important;
   align-items: center;
@@ -171,7 +131,7 @@ div[slot="content"] {
   width: calc(100% - 40px) !important;
   margin-left: 20px !important;
 
- ::ng-deep > .mb-3,
+  ::ng-deep > .mb-3,
   ::ng-deep .mb-3.position-relative,
   ::ng-deep .mb-3 {
     width: 100% !important;
@@ -192,9 +152,9 @@ div[slot="content"] {
   ::ng-deep input {
     width: 100% !important;
     max-width: 100% !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    max-height: 40px !important;
+    height: 40px ;
+    min-height: 40px ;
+    max-height: 40px ;
     padding: 0 16px !important;
     margin: 0 !important;
     border-radius: 25px !important;
@@ -232,13 +192,6 @@ select {
   box-shadow: 0 4px 6px rgba(0 0 0 / 28%);
 }
 
-
-
-.selectDate {
-  width: 30%;
-  border-radius: 35px;
-}
-
 /* ==========================================================================
    BOTONES DE ACCIÓN (EDITAR / CANCELAR / GUARDAR)
    ========================================================================== */
@@ -246,16 +199,8 @@ button {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
 }
 
-button.btn_bg,
-button.btn_bg_cancel,
-.btn-toggle-resumen,
-.action-buttons {
+button.btn_bg {
   border-radius: 50px !important;
-}
-
-.btn_bg_cancel {
-  background-color: #e0b6b6 !important;
-  color: black !important;
 }
 
 .botones_editar {
@@ -292,124 +237,22 @@ button.btn_bg_cancel,
 }
 
 /* ==========================================================================
-COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
+   RESPONSIVE MÓVIL Y TABLET
    ========================================================================== */
-.lista_sugerencias {
-  position: absolute;
-  left: 60px;
-  width: 44%;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
-  z-index: 9999;
-  max-height: 200px;
-  overflow-y: auto;
 
-  li {
-    padding: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-
-    &:hover {
-      background-color: #f0f0f0;
-    }
-  }
-}
-
-.input-viaje {
-  display: block;
-  width: 60%;
-  padding: 10px 10px 10px 30px;
-  margin: 9px 0;
-  border: 1px solid #ccc;
-  border-radius: 35px;
-  font-size: 1rem;
-  box-sizing: border-box;
-}
-
-.selectCar {
-  margin-bottom: 1%;
-  border-radius: 35px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
-  width: 50%;
-}
-
-.selectPlaces {
-  width: 20%;
-}
-
-.custom-dropdown {
-  margin-left: 0 !important;
-  margin-right: none !important;
-  max-width: 200px !important;
-}
-
-.custom-dropdown-car {
-  position: relative;
-  cursor: pointer;
-  background: white;
-  border: 1px solid #ccc;
-  border-radius: 35px;
-  padding: 10px;
-  min-height: 45px;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
-  max-width: 300px;
-  width: 100%;
-  margin-left: 0 !important;
-  margin-right: none !important;
-
-  .selected-value {
-    margin-left: 35px;
-    color: #666;
+@media (max-width: 992px) {
+  #resumen_viaje {
+    height: auto !important;
+    min-height: 0 !important;
   }
 
-  .custom-options {
-    position: absolute;
-    top: 105%;
-    left: 0;
-    right: 0;
-    background: white;
-    border: 1px solid #eee;
-    border-radius: 35px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.28);
-    z-index: 1000;
-    list-style: none;
-    padding: 8px;
-    margin: 0;
-
-    li {
-      padding: 10px 15px;
-      margin-bottom: 4px;
-      border-radius: 35px;
-      transition: all 0.2s ease;
-      color: #333;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-
-      &:hover {
-        background-color: #F0D7B4;
-        color: black;
-        transform: translateX(5px);
-      }
-
-      &.selected {
-        background-color: #F0D7B4;
-        color: black;
-        font-weight: bold;
-      }
-    }
+  .botones_editar {
+    margin-left: 0.5rem !important;
+    flex-shrink: 0 !important;
   }
 }
-
 
 @media (max-width: 768px) {
-
-
   app-selector-general ::ng-deep ul li,
   app-selector-general ::ng-deep ul li *,
   app-selector-general ::ng-deep .dropdown-menu *,
@@ -435,17 +278,27 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
     padding: 0 !important;
   }
 
+  .list-unstyled li.colours:not(.fila-fecha-movil):not(.fila-hora-movil) {
+    min-height: 58px !important;
+    margin-bottom: 6px !important;
+  }
+
   .list-unstyled li.colours {
     margin-bottom: 4px !important;
   }
 
-  .colours>.d-flex {
+  .colours {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .colours > .d-flex {
     flex-wrap: wrap !important;
     align-items: center !important;
     row-gap: 2px;
   }
 
-  .colours>.d-flex>i.fi {
+  .colours > .d-flex > i.fi {
     flex: 0 0 18px !important;
     width: 18px !important;
     margin-right: 6px !important;
@@ -470,86 +323,109 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
     min-width: 0 !important;
   }
 
-  .colours .flex-grow-1>div,
+  .colours .flex-grow-1 > div,
   .colours app-selector-general {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
+    margin-left: 0 !important;
   }
 
-  .valor-localidad-fijo {
-    height: 34px !important;
-    min-height: 34px !important;
-  }
-
-  app-selector-general ::ng-deep input,
-  app-selector-general ::ng-deep .select-container,
-  app-selector-general ::ng-deep .input-wrapper {
+  .valor-localidad-fijo,
+  .colours app-selector-general ::ng-deep input,
+  .colours app-selector-general ::ng-deep .select-container,
+  .colours app-selector-general ::ng-deep .input-wrapper,
+  .colours .selecthour {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    height: 34px !important;
-    min-height: 34px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin-left: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 10px !important;
+    box-sizing: border-box !important;
   }
 
   .colours .botones_editar {
     flex: 0 0 32px !important;
     width: 32px !important;
     margin-left: 6px !important;
+    flex-shrink: 0 !important;
   }
 
+  /* Fila compartida Fecha + Hora en móvil */
   .grupo-fecha-hora-movil {
     display: flex !important;
+    flex-direction: row !important;
     flex-wrap: wrap !important;
     align-items: flex-start !important;
     column-gap: 8px !important;
   }
 
-  .grupo-fecha-hora-movil>li.colours:not(.fila-fecha-movil):not(.fila-hora-movil) {
+  .grupo-fecha-hora-movil > li.colours:not(.fila-fecha-movil):not(.fila-hora-movil) {
     flex: 0 0 100% !important;
     max-width: 100% !important;
     width: 100% !important;
   }
 
-  .grupo-fecha-hora-movil>li.fila-fecha-movil {
-    flex: 0 0 60% !important;
-    max-width: 60% !important;
-    width: 60% !important;
+  .grupo-fecha-hora-movil > li.fila-fecha-movil {
+    flex: 0 0 58% !important;
+    max-width: 58% !important;
+    width: 58% !important;
     min-width: 0 !important;
     height: auto !important;
     min-height: 0 !important;
     margin-bottom: 6px !important;
   }
 
-  .grupo-fecha-hora-movil>li.fila-hora-movil {
-    flex: 0 0 calc(40% - 8px) !important;
-    max-width: calc(40% - 8px) !important;
-    width: calc(40% - 8px) !important;
+  .grupo-fecha-hora-movil > li.fila-hora-movil {
+    flex: 0 0 calc(42% - 8px) !important;
+    max-width: calc(42% - 8px) !important;
+    width: calc(42% - 8px) !important;
     min-width: 0 !important;
     height: auto !important;
     min-height: 0 !important;
     margin-bottom: 6px !important;
   }
 
-
+  .fila-fecha-movil > .date_salida,
+  .fila-hora-movil > .d-flex {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    row-gap: 4px;
+  }
 
   .fila-fecha-movil .flex-grow-1,
   .fila-hora-movil .flex-grow-1 {
-    flex: 1 1 1 !important;
-    width: auto !important;
-    max-width: none !important;
+    flex: 1 1 calc(100% - 30px) !important;
+    width: calc(100% - 30px) !important;
+    max-width: calc(100% - 30px) !important;
     min-width: 0 !important;
   }
 
+  .fila-fecha-movil,
+  .fila-hora-movil {
+    min-height: 52px !important;
+    overflow: visible !important;
+  }
+
   .fila-fecha-movil .valor-localidad-fijo,
-  .fila-hora-movil .valor-localidad-fijo {
+  .fila-hora-movil .valor-localidad-fijo,
+  .fila-fecha-movil input[type="date"].selecthour,
+  .fila-fecha-movil .selecthour {
     width: 100% !important;
+    max-width: 100% !important;
     margin-left: 0 !important;
     padding: 0 6px !important;
     font-size: 0.72rem !important;
     height: 30px !important;
     min-height: 30px !important;
+    max-height: 30px !important;
     white-space: nowrap !important;
   }
 
@@ -558,6 +434,7 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
     flex: 0 0 24px !important;
     width: 24px !important;
     margin-left: 4px !important;
+    flex-shrink: 0 !important;
   }
 
   .fila-fecha-movil .botones_editar button,
@@ -608,79 +485,34 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
   }
 }
 
-@media (max-width: 992px) {
-
-
-  .line {
-    border-right: 2px dashed rgba(224, 166, 103, 0.4) !important;
-  }
-
-  .botones_editar {
-    margin-left: 1rem !important;
-  }
-
-}
-
-
-// @media (min-width: 768px) {
-
-//   .resumen-container,
-//   .resumen-content,
-//   #resumen_viaje,
-//   #resumen_viaje .container,
-//   #resumen_viaje .row {
-//     width: 100% !important;
-//     max-width: 100% !important;
-//     margin-left: 0 !important;
-//     margin-right: 0 !important;
-//   }
-
-//   #resumen_viaje {
-//     height: auto !important;
-//     min-height: 308px;
-//     padding: 14px 16px !important;
-//   }
-
-//   #resumen_viaje .row>.col-md-6 {
-//     flex: 0 0 50% !important;
-//     max-width: 50% !important;
-//     min-width: 0 !important;
-//   }
-
-//   #resumen_viaje .row>.col-md-6:first-child {
-//     padding-right: 14px !important;
-//   }
-
-//   #resumen_viaje .row>.col-md-6:last-child {
-//     padding-left: 14px !important;
-//   }
-
-//   /* Ajuste limpio de etiquetas, campos y botones */
-//   #resumen_viaje strong[id^="label-"] {
-//     font-size: 0.82rem !important;
-//     white-space: nowrap;
-//   }
-
-//   #resumen_viaje .flex-grow-1 {
-//     min-width: 0 !important;
-//   }
-
-//   #resumen_viaje .valor-localidad-fijo {
-//     width: 100% !important;
-//     margin-left: 4px !important;
-//     padding: 0 10px !important;
-//     font-size: 0.82rem !important;
-//   }
-
-//   #resumen_viaje .botones_editar {
-//     flex: 0 0 auto !important;
-//     margin-left: 6px !important;
-//   }
-// }
-
-
-
 @media (max-width: 576px) {
+  .btn_cancelar {
+    background-color: white !important;
+    border-radius: 35px;
+  }
+
+  .valor-localidad-fijo,
+  .selecthour,
+  app-selector-general ::ng-deep input {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin-left: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 8px !important;
+    font-size: clamp(0.7rem, 3.2vw, 0.82rem) !important;
+    text-overflow: ellipsis;
+    box-sizing: border-box !important;
+  }
+
+  .valor-localidad-fijo::placeholder,
+  app-selector-general ::ng-deep input::placeholder {
+    font-size: clamp(0.68rem, 3.1vw, 0.8rem) !important;
+    text-overflow: ellipsis;
+  }
 
   .fila-fecha-movil strong[id^="label-"],
   .fila-hora-movil strong[id^="label-"] {
@@ -688,58 +520,17 @@ COMPONENTES Y LISTAS DE SUGERENCIAS (AUTOCOMPLETE / LOCALIDADES)
   }
 
   .fila-fecha-movil .valor-localidad-fijo,
-  .fila-hora-movil .valor-localidad-fijo {
-    font-size: 0.68rem !important;
+  .fila-hora-movil .valor-localidad-fijo,
+  .fila-fecha-movil .selecthour {
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
     padding: 0 5px !important;
+    font-size: 0.68rem !important;
   }
 
-  .selecthour {
-    width: 96% !important;
-    border-radius: 35px;
-  }
-
-  .btn_cancelar {
-    background-color: white !important;
-    border-radius: 35px;
-
-  }
-
-  .boton {
-    width: 32px;
-    height: 32px;
-  }
-
-  .valor-localidad-fijo {
-    width: calc(100% - 12px) !important;
-    margin-left: 10px !important;
-    padding: 0 6px !important;
-    font-size: clamp(0.72rem, 3.4vw, 0.86rem) !important;
-    text-overflow: ellipsis;
-  }
-
-  .input-viaje,
-  .selecthour,
-  .selectDate,
-  app-selector-general ::ng-deep input {
-    height: 34px !important;
-    min-height: 34px !important;
-    font-size: clamp(0.72rem, 3.4vw, 0.86rem) !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-    text-overflow: ellipsis;
-  }
-
-  .valor-localidad-fijo::placeholder,
-  .input-viaje::placeholder,
-  app-selector-general ::ng-deep input::placeholder {
-    font-size: clamp(0.68rem, 3.1vw, 0.8rem) !important;
-    text-overflow: ellipsis;
-  }
-
-  .line {
-    border-right: none !important;
-    border-bottom: none !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 0 !important;
+  .fila-fecha-movil .botones_editar,
+  .fila-hora-movil .botones_editar {
+    margin-left: 3px !important;
   }
 }
